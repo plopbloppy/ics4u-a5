@@ -1,8 +1,15 @@
 import { useState } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { ImageGrid, LinkGroup, Pagination } from "@/components";
-import { NOW_PLAYING_ENDPOINT, POPULAR_MOVIE_ENDPOINT, TOP_RATED_MOVIE_ENDPOINT, UPCOMING_ENDPOINT } from "@/core/constants/constants";
-import type { MediaResponse } from "@/core/types/types";
+import {
+  getImageUrl,
+  type ImageCell,
+  type MediaResponse,
+  NOW_PLAYING_ENDPOINT,
+  POPULAR_MOVIE_ENDPOINT,
+  TOP_RATED_MOVIE_ENDPOINT,
+  UPCOMING_ENDPOINT,
+} from "@/core";
 import { useTmdb } from "@/hooks";
 
 export const MoviesView = () => {
@@ -17,12 +24,12 @@ export const MoviesView = () => {
         : category === "top-rated"
           ? TOP_RATED_MOVIE_ENDPOINT
           : UPCOMING_ENDPOINT;
-        
-  const { data } = useTmdb<MediaResponse>(endpoint, { page }, [page, category]);
 
-  const gridData = (data?.results ?? []).map((result) => ({
+  const { data } = useTmdb<MediaResponse>(endpoint, { page });
+
+  const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
-    imagePath: result.poster_path,
+    imageUrl: getImageUrl(result.poster_path),
     primaryText: result.original_title,
   }));
 
@@ -42,7 +49,7 @@ export const MoviesView = () => {
           ]}
         />
       </div>
-      <ImageGrid onClick={(id) => navigate(`/movie/${id}/credits`)} results={gridData} />
+      <ImageGrid images={gridData} onClick={(id) => navigate(`/movie/${id}/credits`)} />
       <Pagination maxPages={data.total_pages} onClick={setPage} page={page} />
       <Outlet />
     </section>
