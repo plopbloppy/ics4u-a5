@@ -3,6 +3,7 @@ import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { ImageGrid, LinkGroup, Pagination } from "@/components";
 import {
   getImageUrl,
+  IMAGE_PLACEHOLDER,
   type ImageCell,
   type MediaResponse,
   NOW_PLAYING_ENDPOINT,
@@ -29,7 +30,7 @@ export const MoviesView = () => {
 
   const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
-    imageUrl: getImageUrl(result.poster_path),
+    imageUrl: getImageUrl(result.poster_path !== null ? result.poster_path : IMAGE_PLACEHOLDER),
     primaryText: result.original_title,
   }));
 
@@ -49,7 +50,7 @@ export const MoviesView = () => {
           ]}
         />
       </div>
-      <ImageGrid images={gridData} onClick={(id) => navigate(`/movie/${id}/credits`)} />
+      <ImageGrid images={gridData} onClick={(image) => navigate(`/movie/${image.id}/credits`)} />
       <Pagination maxPages={data.total_pages} onClick={setPage} page={page} />
       <Outlet />
     </section>

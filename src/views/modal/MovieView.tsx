@@ -1,7 +1,7 @@
 import { FaCalendarAlt } from "react-icons/fa";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { LinkGroup, Modal } from "@/components";
-import { IMAGE_BASE_URL, type MediaResponse, MOVIE_ENDPOINT, ORIGINAL_IMAGE_BASE_URL, TV_ENDPOINT } from "@/core";
+import { getImageUrl, type MediaResponse, MOVIE_ENDPOINT, ORIGINAL_IMAGE_BASE_URL, TV_ENDPOINT } from "@/core";
 import { useTmdb } from "@/hooks";
 
 export const MovieView = () => {
@@ -24,7 +24,7 @@ export const MovieView = () => {
           }}
         />
         <div className="flex gap-8">
-          <img alt={data.title} className="h-82.5 w-55 rounded-xl object-cover" src={`${IMAGE_BASE_URL}${data.poster_path}`} />
+          <img alt={data.title} className="h-82.5 w-55 rounded-xl object-cover" src={getImageUrl(data.poster_path)} />
           <div className="flex-1 space-y-4">
             <h1 className="font-bold text-3xl">{data.title ?? data.name}</h1>
             <p className="flex items-center gap-2 text-gray-400">
@@ -39,6 +39,7 @@ export const MovieView = () => {
             <p className="text-gray-300">{data.overview}</p>
             <LinkGroup
               options={[
+                { label: "Summary", to: "summary" },
                 ...(category === "tv" ? [{ label: "Seasons", to: "seasons" }] : []),
                 { label: "Credits", to: "credits" },
                 { label: "Trailers", to: "trailers" },
