@@ -1,0 +1,46 @@
+import { useState } from "react";
+import { Outlet, useNavigate, useParams } from "react-router-dom";
+import { ImageGrid, LinkGroup, Pagination } from "@/components";
+import { DISCOVER_ENDPOINT, GENRE_MAP, getImageUrl, type MediaResponse } from "@/core";
+import { useTmdb } from "@/hooks";
+
+export const GenreView = () => {
+  const navigate = useNavigate();
+  const { category, genre } = useParams();
+  const [page, setPage] = useState<number>(1);
+  const genreOptions = Object.keys(category === "movie" ? GENRE_MAP.movie : GENRE_MAP.tv).map((genre) => ({
+    label: genre.charAt(0).toUpperCase() + genre.slice(1),
+    to: `/genre/${category}/${genre}`,
+  }));
+  const { data } = useTmdb<MediaResponse>(`${DISCOVER_ENDPOINT}/${category}`, {
+    page,
+    with_genres: GENRE_MAP[category === null ? category : "movie"][genre === null ? genre : "action"],
+  });
+
+  const gridData = (data?.results ?? []).map((result) => ({
+    id: result.id,
+    imageUrl: getImageUrl(result.poster_path),
+    primaryText: result.original_title ?? result.original_name,
+  }));
+
+  if (!data) {
+    return <p className="text-center text-gray-400">Loading...</p>;
+  }
+
+  return (
+    <section className="mx-auto max-w-300 space-y-5 p-5">
+      <div className="mb-4 flex items-center justify-between">
+        <LinkGroup
+          options={[
+            { label: "Movies", match: "genre/movie/:genre", to: "/genre/movie/action" },
+            { label: "TV", match: "genre/tv/:genre", to: "/genre/tv/action" },
+          ]}
+        />
+      </div>
+      <LinkGroup options={genreOptions} />
+      <ImageGrid images={gridData} onClick={(id) => navigate(`/${category}/${id}/credits`)} />
+      <Pagination maxPages={data.total_pages} onClick={setPage} page={page} />
+      <Outlet />
+    </section>
+  );
+};

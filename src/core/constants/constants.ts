@@ -14,5 +14,4 @@ export const ON_THE_AIR_ENDPOINT = "https://api.themoviedb.org/3/tv/on_the_air";
 export const POPULAR_TV_ENDPOINT = "https://api.themoviedb.org/3/tv/popular";
 export const TOP_RATED_TV_ENDPOINT = "https://api.themoviedb.org/3/tv/top_rated";
 export const PERSON_ENDPOINT = "https://api.themoviedb.org/3/person";
-export const DISCOVER_MOVIE_ENDPOINT = "https://api.themoviedb.org/3/discover/movie";
-export const DISCOVER_TV_ENDPOINT = "https://api.themoviedb.org/3/discover/tv";
+export const DISCOVER_ENDPOINT = "https://api.themoviedb.org/3/discover";

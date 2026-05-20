@@ -8,4 +8,3 @@ export type ImageCell = {
   season?: number;
   media?: "movie" | "tv";
 };
-
