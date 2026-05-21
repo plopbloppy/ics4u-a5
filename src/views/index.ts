@@ -4,6 +4,7 @@ export * from "@/views/movies/MoviesView";
 export * from "@/views/site/ErrorView";
 export * from "@/views/site/GenreView";
 export * from "@/views/site/HomeView";
+export * from "@/views/site/SearchView";
 export * from "@/views/site/TrendingView";
 export * from "@/views/tv/SeasonsView";
 export * from "@/views/tv/TelevisionView";

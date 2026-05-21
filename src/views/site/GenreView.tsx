@@ -6,15 +6,16 @@ import { useTmdb } from "@/hooks";
 
 export const GenreView = () => {
   const navigate = useNavigate();
-  const { category, genre } = useParams();
+  const { category, genre } = useParams() as any;
   const [page, setPage] = useState<number>(1);
   const genreOptions = Object.keys(category === "movie" ? GENRE_MAP.movie : GENRE_MAP.tv).map((genre) => ({
     label: genre.charAt(0).toUpperCase() + genre.slice(1),
     to: `/genre/${category}/${genre}`,
   }));
+
   const { data } = useTmdb<MediaResponse>(`${DISCOVER_ENDPOINT}/${category}`, {
     page,
-    with_genres: GENRE_MAP[category === null ? category : "movie"][genre === null ? genre : "action"],
+    with_genres: (GENRE_MAP as any)[category][genre],
   });
 
   const gridData = (data?.results ?? []).map((result) => ({

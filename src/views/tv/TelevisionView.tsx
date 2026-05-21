@@ -4,6 +4,7 @@ import { ImageGrid, LinkGroup, Pagination } from "@/components";
 import {
   AIRING_TODAY_ENDPOINT,
   getImageUrl,
+  IMAGE_PLACEHOLDER,
   type MediaResponse,
   ON_THE_AIR_ENDPOINT,
   POPULAR_TV_ENDPOINT,
@@ -27,7 +28,7 @@ export const TelevisionView = () => {
 
   const gridData = (data?.results ?? []).map((result) => ({
     id: result.id,
-    imageUrl: getImageUrl(result.poster_path),
+    imageUrl: getImageUrl(result.poster_path ?? IMAGE_PLACEHOLDER),
     primaryText: result.original_name,
   }));
 
@@ -47,7 +48,7 @@ export const TelevisionView = () => {
           ]}
         />
       </div>
-      <ImageGrid images={gridData} onClick={(id) => navigate(`/tv/${id}/seasons`)} />
+      <ImageGrid images={gridData} onClick={(image) => navigate(`/tv/${image.id}/credits`)} />
       <Pagination maxPages={data.total_pages} onClick={setPage} page={page} />
       <Outlet />
     </section>

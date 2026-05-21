@@ -30,7 +30,7 @@ export const MoviesView = () => {
 
   const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
-    imageUrl: getImageUrl(result.poster_path !== null ? result.poster_path : IMAGE_PLACEHOLDER),
+    imageUrl: getImageUrl(result.poster_path ?? IMAGE_PLACEHOLDER),
     primaryText: result.original_title,
   }));
 

@@ -4,16 +4,23 @@ export type MediaResponse = {
   poster_path: string;
   backdrop_path: string;
   total_pages: number;
+  tagline: string;
+  runtime: number;
 
   // movie
   title: string;
   release_date: string;
+  vote_average: number;
+  genres?: Array<{
+    name: string;
+  }>;
 
   // tv
   name: string;
   first_air_date: string;
   number_of_seasons: number;
   number_of_episodes: number;
+  status: string;
 
   videos?: {
     results: Array<{
@@ -56,9 +63,14 @@ export type CreditsResponse = {
   cast: Array<{
     id: number;
     name: string;
+
     profile_path: string;
     character: string;
+
+    title: string;
+    poster_path: string | null;
   }>;
+
   person: Array<{
     person_id: number;
     name: string;
@@ -67,6 +79,9 @@ export type CreditsResponse = {
     biography: string;
     profile_path: string | null;
   }>;
+  profiles: Array<{
+    file_path: string;
+  }>;
 };
 
 export type ReviewsResponse = {
@@ -74,28 +89,6 @@ export type ReviewsResponse = {
     id: string;
     author: string;
     content: string;
-  }>;
-};
-
-export type PersonResponse = {
-  person_id: number;
-  name: string;
-  place_of_birth: string;
-  birthday: string;
-  biography: string;
-  profile_path: string | null;
-
-  profiles: Array<{
-    file_path: string;
-  }>;
-};
-
-export type CareerResponse = {
-  cast: Array<{
-    id: number;
-    poster_path: string | null;
-    title: string;
-    character: string;
   }>;
 };
 
@@ -137,4 +130,15 @@ export const GENRE_MAP = {
     mystery: 9648,
     "sci-fi": 10765,
   },
+};
+
+export type ImageCell = {
+  primaryText?: string;
+  secondaryText?: string;
+  id: number;
+  imageUrl: string;
+  showId?: number;
+  seasonId?: number;
+  season?: number;
+  media?: "movie" | "tv";
 };

@@ -27,16 +27,7 @@ export const MovieView = () => {
           <img alt={data.title} className="h-82.5 w-55 rounded-xl object-cover" src={getImageUrl(data.poster_path)} />
           <div className="flex-1 space-y-4">
             <h1 className="font-bold text-3xl">{data.title ?? data.name}</h1>
-            <p className="flex items-center gap-2 text-gray-400">
-              <FaCalendarAlt />
-              {data.release_date ?? data.first_air_date}
-            </p>
-            {category === "tv" && (
-              <p className="text-gray-400">
-                {data.number_of_seasons} Seasons - {data.number_of_episodes} Episodes
-              </p>
-            )}
-            <p className="text-gray-300">{data.overview}</p>
+            <p className="font-bold text-blue-400">{data.tagline}</p>
             <LinkGroup
               options={[
                 { label: "Summary", to: "summary" },
