@@ -40,7 +40,7 @@ export const TrendingView = () => {
           value={interval}
         />
       </div>
-      <ImageGrid images={gridData} onClick={(image) => navigate(`/${category}/${image.id}/credits`)} />
+      <ImageGrid images={gridData} onClick={(image) => navigate(`/${category}/${image.id}/summary`)} />
     </section>
   );
 };

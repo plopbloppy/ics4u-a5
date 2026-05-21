@@ -19,7 +19,15 @@ export const SearchView = () => {
 
   const gridData = (data?.results ?? []).map((result) => ({
     id: result.id,
-    imageUrl: getImageUrl(result.profile_path ?? result.poster_path ?? IMAGE_PLACEHOLDER),
+
+    // Search is not working bc the tmbd link keeps getting added to the image placeholder link. 
+    imageUrl: getImageUrl(
+      result.poster_path !== null
+        ? getImageUrl(result.poster_path)
+        : result.profile_path !== null
+          ? getImageUrl(result.profile_path)
+          : IMAGE_PLACEHOLDER,
+    ),
     primaryText: result.title ?? result.name,
   }));
 
@@ -30,7 +38,12 @@ export const SearchView = () => {
   return (
     <section className="mx-auto max-w-300 space-y-5 p-10">
       <h1 className="text-left font-bold text-3xl">Search for: {query}</h1>
-      <ImageGrid images={gridData} onClick={(id) => navigate(`/${type}/${id}/credits`)} />
+      <ImageGrid
+        images={gridData}
+        onClick={(image) => {
+          navigate(`/${type}/${image.id}/summary`);
+        }}
+      />
       {data.results.length ? (
         <Pagination maxPages={data.total_pages} onClick={setPage} page={page} />
       ) : (

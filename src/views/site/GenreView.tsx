@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noExplicitAny: <I need to think of another way!> */
 import { useState } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { ImageGrid, LinkGroup, Pagination } from "@/components";
@@ -39,7 +40,7 @@ export const GenreView = () => {
         />
       </div>
       <LinkGroup options={genreOptions} />
-      <ImageGrid images={gridData} onClick={(id) => navigate(`/${category}/${id}/credits`)} />
+      <ImageGrid images={gridData} onClick={(image) => navigate(`/${category}/${image.id}/summary`)} />
       <Pagination maxPages={data.total_pages} onClick={setPage} page={page} />
       <Outlet />
     </section>

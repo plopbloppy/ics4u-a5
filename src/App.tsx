@@ -7,9 +7,11 @@ import {
   HomeView,
   MoviesView,
   MovieView,
+  ReviewsView,
   SearchView,
   SeasonsView,
   TelevisionView,
+  TrailersView,
   TrendingView,
 } from "@/views";
 import { SummaryView } from "./views/modal/SummaryView";
@@ -28,6 +30,8 @@ export const App = () => {
         <Route element={<MovieView />} path="/:category/:id">
           <Route element={<SummaryView />} path="summary" />
           <Route element={<CreditsView />} path="credits" />
+          <Route element={<TrailersView />} path="trailers" />
+          <Route element={<ReviewsView />} path="reviews" />
           <Route element={<SeasonsView />} path="seasons" />
         </Route>
       </Route>

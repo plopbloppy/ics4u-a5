@@ -17,7 +17,7 @@ export const Header = () => {
 
   return (
     <header>
-      <nav className="flex h-20 items-center gap-6 bg-gray-800 p-4">
+      <nav className="flex h-30 items-center gap-6 bg-gray-800 p-4">
         <h1 className="font-bold text-2xl text-white-900">TMDB Explorer</h1>
         <div className="font-bold text-3xl text-white-800">
           <h1>Welcome, User</h1>

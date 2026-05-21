@@ -48,7 +48,7 @@ export const TelevisionView = () => {
           ]}
         />
       </div>
-      <ImageGrid images={gridData} onClick={(image) => navigate(`/tv/${image.id}/credits`)} />
+      <ImageGrid images={gridData} onClick={(image) => navigate(`/tv/${image.id}/summary`)} />
       <Pagination maxPages={data.total_pages} onClick={setPage} page={page} />
       <Outlet />
     </section>

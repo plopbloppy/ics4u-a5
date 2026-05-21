@@ -22,7 +22,6 @@ export const CreditsView = () => {
 
   return (
     <section className="px-2">
-      <h2 className="mb-6 font-bold text-2xl">Credits</h2>
       {data.cast.length ? (
         <ImageGrid images={gridData} onClick={(image) => navigate(`/person/${image.id}`)} />
       ) : (
