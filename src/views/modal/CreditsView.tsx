@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { ImageGrid } from "@/components";
-import { type CreditsResponse, getImageUrl, IMAGE_PLACEHOLDER, MOVIE_ENDPOINT, TV_ENDPOINT } from "@/core";
+import { type CreditsResponse, getImageUrl, MOVIE_ENDPOINT, TV_ENDPOINT } from "@/core";
 import { useTmdb } from "@/hooks";
 
 export const CreditsView = () => {
@@ -11,7 +11,7 @@ export const CreditsView = () => {
 
   const gridData = (data?.cast ?? []).map((result) => ({
     id: result.id,
-    imageUrl: getImageUrl(result.profile_path !== null ? result.profile_path : IMAGE_PLACEHOLDER),
+    imageUrl: getImageUrl(result.profile_path),
     primaryText: result.name,
     secondaryText: result.character,
   }));
@@ -21,7 +21,7 @@ export const CreditsView = () => {
   }
 
   return (
-    <section className="px-2">
+    <section className="space-y-5 p-5">
       {data.cast.length ? (
         <ImageGrid images={gridData} onClick={(image) => navigate(`/person/${image.id}`)} />
       ) : (

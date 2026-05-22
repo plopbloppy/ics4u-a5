@@ -1,9 +1,11 @@
+import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { LinkGroup, Modal } from "@/components";
-import { getImageUrl, type MediaResponse, MOVIE_ENDPOINT, ORIGINAL_IMAGE_BASE_URL, TV_ENDPOINT } from "@/core";
-import { useTmdb } from "@/hooks";
+import { getBackdropUrl, getImageUrl, ICON_SIZE, type MediaResponse, MOVIE_ENDPOINT, TV_ENDPOINT } from "@/core";
+import { useTmdb, useUserContext } from "@/hooks";
 
 export const MovieView = () => {
+  const { favorites, toggleFavorite } = useUserContext();
   const navigate = useNavigate();
   const { id, category } = useParams();
   const endpoint = category === "movie" ? MOVIE_ENDPOINT : TV_ENDPOINT;
@@ -15,18 +17,36 @@ export const MovieView = () => {
 
   return (
     <Modal onClick={() => navigate(-1)}>
-      <div className="space-y-6 p-6">
-        <div
-          className="h-80 rounded-2xl bg-center bg-cover"
-          style={{
-            backgroundImage: `url(${ORIGINAL_IMAGE_BASE_URL}${data.backdrop_path})`,
-          }}
-        />
-        <div className="flex gap-8">
-          <img alt={data.title} className="h-82.5 w-55 scale-90 rounded-xl object-cover" src={getImageUrl(data.poster_path)} />
-          <div className="flex-1 space-y-4">
-            <h1 className="font-bold text-3xl">{data.title ?? data.name}</h1>
-            <p className="font-bold text-blue-400">{data.tagline}</p>
+      <div className="grid h-full grid-rows-[auto_1fr]">
+        <img alt={data.title ?? data.name} className="h-50 w-full rounded-2xl object-cover" src={getBackdropUrl(data.backdrop_path)} />
+        <div className="grid min-h-0 grid-cols-[auto_1fr] gap-5 p-5">
+          <img alt={data.title ?? data.name} className="w-50 rounded-xl object-cover" src={getImageUrl(data.poster_path)} />
+          <div className="space-y-4 overflow-y-auto">
+            <div className="flex items-center justify-between">
+              <h1 className="font-bold text-3xl">{data.title ?? data.name}</h1>
+              <p className="font-bold text-blue-400">{data.tagline}</p>
+
+              {/* Shows cart button on movie view if it is a movie */}
+              {category === "movie" && (
+                <button
+                  className="rounded-full p-2 transition hover:bg-black/40"
+                  // change this to the cart option
+                  onClick={() =>
+                    toggleFavorite({
+                      id: data.id,
+                      imageUrl: getImageUrl(data.poster_path),
+                      primaryText: data.title ?? data.name,
+                    })
+                  }
+                >
+                  {favorites.has(data.id) ? (
+                    <FaHeart className="text-blue-500" size={ICON_SIZE} />
+                  ) : (
+                    <FaRegHeart className="text-white" size={ICON_SIZE} />
+                  )}
+                </button>
+              )}
+            </div>
             <LinkGroup
               options={[
                 { label: "Summary", to: "summary" },
@@ -36,9 +56,9 @@ export const MovieView = () => {
                 { label: "Reviews", to: "reviews" },
               ]}
             />
+            <Outlet />
           </div>
         </div>
-        <Outlet />
       </div>
     </Modal>
   );
