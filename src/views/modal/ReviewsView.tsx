@@ -12,7 +12,7 @@ export const ReviewsView = () => {
   }
 
   return (
-    <section className="space-y-4 px-2">
+    <section className="space-y-5 p-5">
       {data.results.length ? (
         data.results.slice(0, 5).map((review) => (
           <div className="rounded-xl bg-gray-800 p-5 shadow" key={review.id}>
@@ -21,7 +21,7 @@ export const ReviewsView = () => {
           </div>
         ))
       ) : (
-        <p className="text-center text-gray-400">No reviews available.</p>
+        <p className="text-left text-gray-400">No reviews available.</p>
       )}
     </section>
   );

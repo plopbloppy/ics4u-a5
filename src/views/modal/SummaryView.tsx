@@ -13,7 +13,7 @@ export const SummaryView = () => {
   }
 
   return (
-    <section className="grid grid-cols-2 gap-4">
+    <section className="space-y-5 p-5">
       <p className="text-gray-300 leading-relaxed">{data.overview}</p>
       {category === "movie" ? (
         <div className="grid grid-cols-2 gap-4 pt-2">

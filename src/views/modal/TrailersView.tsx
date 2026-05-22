@@ -16,8 +16,8 @@ export const TrailersView = () => {
   }
 
   return (
-    <section className="px-2">
-      {trailerVideo && (
+    <section className="space-y-5 p-5">
+      {trailerVideo ? (
         <div className="h-63 w-md">
           <iframe
             allowFullScreen
@@ -26,6 +26,8 @@ export const TrailersView = () => {
             title="Movie Trailer"
           />
         </div>
+      ) : (
+        <p className="text-left text-gray-400">No trailers available.</p>
       )}
     </section>
   );

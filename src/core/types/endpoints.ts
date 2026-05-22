@@ -39,6 +39,7 @@ export type MediaResponse = {
 };
 
 export type SeasonsResponse = {
+  name: string;
   air_date: string;
   season_number: number;
   series_id: number;

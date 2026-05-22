@@ -25,7 +25,7 @@ export const CreditsView = () => {
       {data.cast.length ? (
         <ImageGrid images={gridData} onClick={(image) => navigate(`/person/${image.id}`)} />
       ) : (
-        <p className="text-center text-gray-400">No credits available.</p>
+        <p className="text-left text-gray-400">No credits available.</p>
       )}
     </section>
   );
