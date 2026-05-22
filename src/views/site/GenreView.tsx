@@ -1,13 +1,13 @@
-/** biome-ignore-all lint/suspicious/noExplicitAny: <I need to think of another way!> */
 import { useState } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
-import { ImageGrid, LinkGroup, Pagination } from "@/components";
-import { DISCOVER_ENDPOINT, GENRE_MAP, getImageUrl, type MediaResponse } from "@/core";
-import { useTmdb } from "@/hooks";
+import { ImageGrid, ImageOverlay, LinkGroup, Pagination } from "@/components";
+import { DISCOVER_ENDPOINT, favoriteAction, GENRE_MAP, getImageUrl, type ImageCell, type MediaResponse } from "@/core";
+import { useTmdb, useUserContext } from "@/hooks";
 
 export const GenreView = () => {
   const navigate = useNavigate();
   const { category, genre } = useParams() as any;
+  const { favorites, toggleFavorite } = useUserContext();
   const [page, setPage] = useState<number>(1);
   const genreOptions = Object.keys(category === "movie" ? GENRE_MAP.movie : GENRE_MAP.tv).map((genre) => ({
     label: genre.charAt(0).toUpperCase() + genre.slice(1),
@@ -40,7 +40,15 @@ export const GenreView = () => {
         />
       </div>
       <LinkGroup options={genreOptions} />
-      <ImageGrid images={gridData} onClick={(image) => navigate(`/${category}/${image.id}/summary`)} />
+      {category === "movie" ? (
+        <ImageGrid images={gridData} onClick={(image) => navigate(`/${category}/${image.id}/summary`)}>
+          {(image) => (
+            <ImageOverlay actions={[favoriteAction((image: ImageCell) => favorites.has(image.id), toggleFavorite)]} image={image} />
+          )}
+        </ImageGrid>
+      ) : (
+        <ImageGrid images={gridData} onClick={(image) => navigate(`/${category}/${image.id}/summary`)} />
+      )}
       <Pagination maxPages={data.total_pages} onClick={setPage} page={page} />
       <Outlet />
     </section>

@@ -17,13 +17,13 @@ export const MovieView = () => {
     <Modal onClick={() => navigate(-1)}>
       <div className="space-y-6 p-6">
         <div
-          className="h-105 rounded-2xl bg-center bg-cover"
+          className="h-80 rounded-2xl bg-center bg-cover"
           style={{
             backgroundImage: `url(${ORIGINAL_IMAGE_BASE_URL}${data.backdrop_path})`,
           }}
         />
         <div className="flex gap-8">
-          <img alt={data.title} className="h-82.5 w-55 rounded-xl object-cover" src={getImageUrl(data.poster_path)} />
+          <img alt={data.title} className="h-82.5 w-55 scale-90 rounded-xl object-cover" src={getImageUrl(data.poster_path)} />
           <div className="flex-1 space-y-4">
             <h1 className="font-bold text-3xl">{data.title ?? data.name}</h1>
             <p className="font-bold text-blue-400">{data.tagline}</p>

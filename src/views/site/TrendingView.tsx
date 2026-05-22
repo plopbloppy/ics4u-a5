@@ -1,12 +1,12 @@
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ButtonGroup, ImageGrid, LinkGroup } from "@/components";
-import type { MediaResponse } from "@/core";
-import { getImageUrl, TRENDING_ENDPOINT } from "@/core";
-import { useTmdb } from "@/hooks";
+import { ButtonGroup, ImageGrid, ImageOverlay, LinkGroup } from "@/components";
+import { favoriteAction, getImageUrl, type ImageCell, type MediaResponse, TRENDING_ENDPOINT } from "@/core";
+import { useTmdb, useUserContext } from "@/hooks";
 
 export const TrendingView = () => {
   const navigate = useNavigate();
   const { category } = useParams();
+  const { favorites, toggleFavorite } = useUserContext();
   const [searchParams, setSearchParams] = useSearchParams();
   const interval = searchParams.get("interval") || "day";
   const { data } = useTmdb<MediaResponse>(`${TRENDING_ENDPOINT}/${category}/${interval}`, { time_window: interval });
@@ -40,7 +40,15 @@ export const TrendingView = () => {
           value={interval}
         />
       </div>
-      <ImageGrid images={gridData} onClick={(image) => navigate(`/${category}/${image.id}/summary`)} />
+      {category === "movie" ? (
+        <ImageGrid images={gridData} onClick={(image) => navigate(`/${category}/${image.id}/summary`)}>
+          {(image) => (
+            <ImageOverlay actions={[favoriteAction((image: ImageCell) => favorites.has(image.id), toggleFavorite)]} image={image} />
+          )}
+        </ImageGrid>
+      ) : (
+        <ImageGrid images={gridData} onClick={(image) => navigate(`/${category}/${image.id}/summary`)} />
+      )}
     </section>
   );
 };

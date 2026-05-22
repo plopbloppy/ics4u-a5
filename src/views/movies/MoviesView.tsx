@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
-import { ImageGrid, LinkGroup, Pagination } from "@/components";
+import { ImageGrid, ImageOverlay, LinkGroup, Pagination } from "@/components";
 import {
+  favoriteAction,
   getImageUrl,
-  IMAGE_PLACEHOLDER,
   type ImageCell,
   type MediaResponse,
   NOW_PLAYING_ENDPOINT,
@@ -11,12 +11,13 @@ import {
   TOP_RATED_MOVIE_ENDPOINT,
   UPCOMING_ENDPOINT,
 } from "@/core";
-import { useTmdb } from "@/hooks";
+import { useTmdb, useUserContext } from "@/hooks";
 
 export const MoviesView = () => {
   const navigate = useNavigate();
   const { category } = useParams();
   const [page, setPage] = useState<number>(1);
+  const { favorites, toggleFavorite } = useUserContext();
   const endpoint =
     category === "now-playing"
       ? NOW_PLAYING_ENDPOINT
@@ -30,7 +31,7 @@ export const MoviesView = () => {
 
   const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
-    imageUrl: getImageUrl(result.poster_path ?? IMAGE_PLACEHOLDER),
+    imageUrl: getImageUrl(result.poster_path),
     primaryText: result.original_title,
   }));
 
@@ -50,7 +51,12 @@ export const MoviesView = () => {
           ]}
         />
       </div>
-      <ImageGrid images={gridData} onClick={(image) => navigate(`/movie/${image.id}/summary`)} />
+
+      <ImageGrid images={gridData} onClick={(image) => navigate(`/movie/${image.id}/summary`)}>
+        {(image) => (
+          <ImageOverlay actions={[favoriteAction((image: ImageCell) => favorites.has(image.id), toggleFavorite)]} image={image} />
+        )}
+      </ImageGrid>
       <Pagination maxPages={data.total_pages} onClick={setPage} page={page} />
       <Outlet />
     </section>

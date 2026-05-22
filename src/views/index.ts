@@ -8,5 +8,7 @@ export * from "@/views/site/GenreView";
 export * from "@/views/site/HomeView";
 export * from "@/views/site/SearchView";
 export * from "@/views/site/TrendingView";
+export * from "@/views/storage/FavoritesView";
+export * from "@/views/tv/EpisodesView";
 export * from "@/views/tv/SeasonsView";
 export * from "@/views/tv/TelevisionView";

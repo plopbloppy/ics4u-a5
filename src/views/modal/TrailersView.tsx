@@ -1,5 +1,4 @@
 import { useParams } from "react-router-dom";
-import { Modal } from "@/components";
 import { type MediaResponse, MOVIE_ENDPOINT, TV_ENDPOINT } from "@/core";
 import { useTmdb } from "@/hooks";
 
@@ -17,20 +16,17 @@ export const TrailersView = () => {
   }
 
   return (
-    // temp modal
-    <Modal onClick={() => window.history.back()}>
-      <section className="px-2">
-        {trailerVideo && (
-          <div className="h-63 w-md">
-            <iframe
-              allowFullScreen
-              className="h-full w-full rounded-xl"
-              src={`https://www.youtube.com/embed/${trailerVideo.key}`}
-              title="Movie Trailer"
-            />
-          </div>
-        )}
-      </section>
-    </Modal>
+    <section className="px-2">
+      {trailerVideo && (
+        <div className="h-63 w-md">
+          <iframe
+            allowFullScreen
+            className="h-full w-full rounded-xl"
+            src={`https://www.youtube.com/embed/${trailerVideo.key}`}
+            title="Movie Trailer"
+          />
+        </div>
+      )}
+    </section>
   );
 };

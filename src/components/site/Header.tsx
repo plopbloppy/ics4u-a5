@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { CiHeart } from "react-icons/ci";
 import { useNavigate } from "react-router-dom";
 import { ButtonGroup, LinkGroup, SearchBar } from "@/components/index";
 import { useDebounce } from "@/hooks";
@@ -43,6 +44,7 @@ export const Header = () => {
             ]}
             value={type}
           />
+          <CiHeart onClick={() => navigate(`/favorites`)} />
         </div>
       </nav>
     </header>

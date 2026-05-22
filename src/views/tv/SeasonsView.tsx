@@ -1,14 +1,15 @@
 import { useNavigate, useParams } from "react-router-dom";
-import { ImageGrid, Modal } from "@/components";
-import { getImageUrl, IMAGE_PLACEHOLDER, type SeasonsResponse, TV_ENDPOINT } from "@/core";
-import { useTmdb } from "@/hooks";
+import { ImageGrid, ImageOverlay, Modal } from "@/components";
+import { favoriteAction, getImageUrl, IMAGE_PLACEHOLDER, type ImageCell, type SeasonsResponse, TV_ENDPOINT } from "@/core";
+import { useTmdb, useUserContext } from "@/hooks";
 
 export const SeasonsView = () => {
   const navigate = useNavigate();
   const { id } = useParams();
+  const { favorites, toggleFavorite } = useUserContext();
   const { data } = useTmdb<SeasonsResponse>(`${TV_ENDPOINT}/${id}`, {});
 
-  const gridData = (data?.seasons ?? []).map((season) => ({
+  const gridData: ImageCell[] = (data?.seasons ?? []).map((season) => ({
     id: season.id,
     imageUrl: getImageUrl(season.poster_path ?? IMAGE_PLACEHOLDER),
     primaryText: season.name,
@@ -30,7 +31,11 @@ export const SeasonsView = () => {
               const season = data?.seasons.find((s) => s.id === Number(image.id));
               navigate(`/tv/${id}/season/${season?.season_number}`);
             }}
-          />
+          >
+            {(image) => (
+              <ImageOverlay actions={[favoriteAction((image: ImageCell) => favorites.has(image.id), toggleFavorite)]} image={image} />
+            )}
+          </ImageGrid>
         ) : (
           <p className="text-center text-gray-400">No seasons available.</p>
         )}

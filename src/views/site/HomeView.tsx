@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Button, ImageGrid } from "@/components";
-import { getImageUrl, type ImageCell, type MediaResponse } from "@/core";
-import { NOW_PLAYING_ENDPOINT } from "@/core/constants/constants";
+import { getImageUrl, type ImageCell, type MediaResponse, NOW_PLAYING_ENDPOINT } from "@/core";
 import { useTmdb } from "@/hooks";
 
 export const HomeView = () => {

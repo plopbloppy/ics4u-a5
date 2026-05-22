@@ -5,6 +5,7 @@ import {
   AIRING_TODAY_ENDPOINT,
   getImageUrl,
   IMAGE_PLACEHOLDER,
+  type ImageCell,
   type MediaResponse,
   ON_THE_AIR_ENDPOINT,
   POPULAR_TV_ENDPOINT,
@@ -26,7 +27,7 @@ export const TelevisionView = () => {
           : TOP_RATED_TV_ENDPOINT;
   const { data } = useTmdb<MediaResponse>(endpoint, { page });
 
-  const gridData = (data?.results ?? []).map((result) => ({
+  const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
     imageUrl: getImageUrl(result.poster_path ?? IMAGE_PLACEHOLDER),
     primaryText: result.original_name,

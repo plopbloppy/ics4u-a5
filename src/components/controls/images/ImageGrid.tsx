@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ImageCell } from "@/core/types/types";
+import type { ImageCell } from "@/core";
 
 type ImageGridProps = {
   images: ImageCell[];

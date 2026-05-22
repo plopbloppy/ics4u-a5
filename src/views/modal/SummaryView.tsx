@@ -12,8 +12,14 @@ export const SummaryView = () => {
   }
 
   return (
-    <section className="space-y-6 p-6">
+    <section className="grid grid-cols-2 gap-4">
       <p className="text-gray-300">{data.overview}</p>
+
+      <div className="rounded-2xl bg-slate-900/80 p-4">
+        <p className="font-medium text-gray-400 text-sm">Release</p>
+        <p className="mt-1 font-bold text-2xl text-white">2026-05-14</p>
+      </div>
+
       <p className="flex items-center gap-2 text-gray-400">Release</p>
       <p className="font-bold text-gray-300">{data.release_date ?? data.first_air_date}</p>
 
