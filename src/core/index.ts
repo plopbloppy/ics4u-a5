@@ -7,3 +7,4 @@ export * from "@/core/types/components";
 export * from "@/core/types/endpoints";
 export * from "@/core/utils/ImageActions";
 export * from "@/core/utils/images";
+export * from "@/core/utils/price";

@@ -56,7 +56,7 @@ export const UserProvider = ({ children }: UserProviderProps) => {
     setGenres((prev) => {
       const cloned = new Map(prev);
 
-      if (cloned.has(genre.id)) {
+      if (cloned.has(genre.id) && cloned.get(genre.id)?.media === genre.media) {
         cloned.delete(genre.id);
       } else {
         cloned.set(genre.id, genre);

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { ImageGrid, ImageOverlay, LinkGroup, Pagination } from "@/components";
 import {
+  calculatePrice,
   favoriteAction,
   getImageUrl,
   type ImageCell,
@@ -33,6 +34,7 @@ export const MoviesView = () => {
     id: result.id,
     imageUrl: getImageUrl(result.poster_path),
     primaryText: result.original_title,
+    secondaryText: calculatePrice(result.release_date),
   }));
 
   if (!data) {
@@ -51,7 +53,6 @@ export const MoviesView = () => {
           ]}
         />
       </div>
-
       <ImageGrid images={gridData} onClick={(image) => navigate(`/movie/${image.id}/summary`)}>
         {(image) => (
           <ImageOverlay actions={[favoriteAction((image: ImageCell) => favorites.has(image.id), toggleFavorite)]} image={image} />

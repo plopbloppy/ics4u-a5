@@ -21,4 +21,5 @@ export type ImageAction = {
 export type Genre = {
   id: number;
   name: string;
+  media: Media;
 };

@@ -35,6 +35,7 @@ export type MediaResponse = {
     original_title: string;
     original_name: string;
     poster_path: string;
+    release_date: string;
   }>;
 };
 

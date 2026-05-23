@@ -31,7 +31,7 @@ export const SettingsView = () => {
           {error && <p className="text-red-400 text-sm">{error}</p>}
         </div>
         <div className="flex justify-end gap-2">
-          <Button onClick={() => setValue(prevUserName)} variant="grey">
+          <Button onClick={() => setValue(prevUserName)} variant="red">
             Reset
           </Button>
           <Button
@@ -62,7 +62,7 @@ export const SettingsView = () => {
           {Object.entries(GENRE_MAP.movie).map(([genre, id]) => (
             <div key={id}>
               <label>
-                <input checked={genres.has(id)} onClick={() => toggleGenres({ id, name: genre })} type="checkbox" />
+                <input checked={genres.has(id)} onClick={() => toggleGenres({ id, media: "movie", name: genre })} type="checkbox" />
                 {` ${genre.charAt(0).toUpperCase() + genre.slice(1)}`}
               </label>
             </div>
@@ -71,8 +71,9 @@ export const SettingsView = () => {
           {Object.entries(GENRE_MAP.tv).map(([genre, id]) => (
             <div key={id}>
               <label>
-                <input checked={genres.has(id)} onClick={() => toggleGenres({ id, name: genre })} type="checkbox" />
+                <input checked={genres.has(id)} onClick={() => toggleGenres({ id, media: "tv", name: genre })} type="checkbox" />
                 {` ${genre.charAt(0).toUpperCase() + genre.slice(1)}`}
+                {/* {genres.size === 0 && <span className="ml-2 text-gray-400 text-xs italic">You must select at least one tv genre</span>} */}
               </label>
             </div>
           ))}

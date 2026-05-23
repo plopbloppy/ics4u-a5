@@ -17,5 +17,5 @@ export const cartAction = (isInCart: (image: ImageCell) => boolean, onToggleCart
     active ? <BsCartFill className="text-blue-500" size={ICON_SIZE} /> : <BsCart2 className="text-white" size={ICON_SIZE} />,
   id: "cart",
   onClick: onToggleCart,
-  position: "right",
+  position: "left",
 });

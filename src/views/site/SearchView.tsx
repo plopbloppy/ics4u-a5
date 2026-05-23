@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ImageGrid, ImageOverlay, Pagination } from "@/components";
-import { favoriteAction, getImageUrl, type ImageCell, SEARCH_ENDPOINT, type SearchResponse } from "@/core";
+import { favoriteAction, getImageUrl, type ImageCell, RATE_LIMIT_DELAY, SEARCH_ENDPOINT, type SearchResponse } from "@/core";
 import { useDebounce, useTmdb, useUserContext } from "@/hooks";
 
 export const SearchView = () => {
@@ -11,7 +11,7 @@ export const SearchView = () => {
   const [searchparams] = useSearchParams();
   const query = searchparams.get("q") ?? "";
   const type = searchparams.get("type") ?? "movie";
-  const debouncedQuery = useDebounce(query, 500);
+  const debouncedQuery = useDebounce(query, RATE_LIMIT_DELAY);
   const { data } = useTmdb<SearchResponse>(`${SEARCH_ENDPOINT}/${type}`, { page, query: debouncedQuery });
 
   useEffect(() => {

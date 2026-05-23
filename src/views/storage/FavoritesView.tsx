@@ -26,7 +26,7 @@ export const FavoritesView = () => {
       {favorites.size === 0 ? (
         <p className="mt-10 text-gray-400">You have no favorite {interval === "movie" ? "movies" : "TV shows"} yet.</p>
       ) : (
-        <ImageGrid images={Array.from(favorites.values())} onClick={(image) => navigate(`/movie/${image.id}/credits`)}>
+        <ImageGrid images={Array.from(favorites.values())} onClick={(image) => navigate(`/${interval}/${image.id}/summary`)}>
           {(image) => (
             <ImageOverlay actions={[favoriteAction((image: ImageCell) => favorites.has(image.id), toggleFavorite)]} image={image} />
           )}
