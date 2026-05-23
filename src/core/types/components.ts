@@ -17,3 +17,8 @@ export type ImageAction = {
   onClick: (image: ImageCell) => void;
   position: "left" | "right";
 };
+
+export type Genre = {
+  id: number;
+  name: string;
+};

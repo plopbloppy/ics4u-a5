@@ -19,7 +19,7 @@ export const GenreView = () => {
     with_genres: (GENRE_MAP as any)[category][genre],
   });
 
-  const gridData = (data?.results ?? []).map((result) => ({
+  const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
     imageUrl: getImageUrl(result.poster_path),
     primaryText: result.original_title ?? result.original_name,

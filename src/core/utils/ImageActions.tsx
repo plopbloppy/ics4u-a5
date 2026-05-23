@@ -8,7 +8,7 @@ export const favoriteAction = (isFavorite: (image: ImageCell) => boolean, onTogg
     active ? <FaHeart className="text-blue-500" size={ICON_SIZE} /> : <FaRegHeart className="text-white" size={ICON_SIZE} />,
   id: "favorite",
   onClick: onToggleFavorite,
-  position: "left",
+  position: "right",
 });
 
 export const cartAction = (isInCart: (image: ImageCell) => boolean, onToggleCart: (image: ImageCell) => void): ImageAction => ({

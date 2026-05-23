@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Button } from "@/components";
+import { GENRE_MAP } from "@/core";
 import { useUserContext } from "@/hooks";
 
 export const SettingsView = () => {
-  const { userName, setUserName } = useUserContext();
+  const { userName, prevUserName, setUserName, genres, toggleGenres } = useUserContext();
   const [value, setValue] = useState(userName);
   const [error, setError] = useState("");
 
@@ -30,7 +31,7 @@ export const SettingsView = () => {
           {error && <p className="text-red-400 text-sm">{error}</p>}
         </div>
         <div className="flex justify-end gap-2">
-          <Button onClick={() => setValue(userName)} variant="grey">
+          <Button onClick={() => setValue(prevUserName)} variant="grey">
             Reset
           </Button>
           <Button
@@ -48,6 +49,34 @@ export const SettingsView = () => {
           >
             Save
           </Button>
+        </div>
+      </div>
+
+      <div className="max-w-md space-y-4 rounded-2xl border border-gray-700 bg-gray-900 p-6">
+        <div>
+          <h2 className="font-semibold text-lg">Preferences</h2>
+          <p className="text-gray-400 text-sm">Choose genres you like</p>
+        </div>
+        <div className="space-3">
+          <h3 className="font-semibold text-gray-300 text-md">Movies</h3>
+          {Object.entries(GENRE_MAP.movie).map(([genre, id]) => (
+            <div key={id}>
+              <label>
+                <input onClick={() => toggleGenres({ id, name: genre })} type="checkbox" />
+                {` ${genre.charAt(0).toUpperCase() + genre.slice(1)}`}
+              </label>
+            </div>
+          ))}
+          <h3 className="font-semibold text-gray-300 text-md">TV</h3>
+
+          {Object.entries(GENRE_MAP.tv).map(([genre, id]) => (
+            <div key={id}>
+              <label>
+                <input onClick={() => toggleGenres({ id, name: genre })} type="checkbox" />
+                {` ${genre.charAt(0).toUpperCase() + genre.slice(1)}`}
+              </label>
+            </div>
+          ))}
         </div>
       </div>
     </section>

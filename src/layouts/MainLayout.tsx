@@ -5,10 +5,12 @@ export const MainLayout = () => {
   return (
     <div className="min-h-screen bg-gray-900 text-white">
       <Header />
-      <main>
+      <main className="flex-1 p-4">
         <Outlet />
       </main>
-      <Footer />
+      <main className="flex-1 p-4">
+        <Footer />
+      </main>
     </div>
   );
 };

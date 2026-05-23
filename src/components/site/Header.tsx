@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { BsCart } from "react-icons/bs";
 import { FaRegHeart } from "react-icons/fa";
 import { GoGear } from "react-icons/go";
 import { useNavigate } from "react-router-dom";
@@ -21,7 +22,7 @@ export const Header = () => {
 
   return (
     <header>
-      <nav className="flex h-30 items-center gap-6 bg-gray-800 p-4">
+      <nav className="flex h-30 items-center gap-6 bg-gray-900 p-4">
         <h1 className="font-bold text-2xl text-white-900">TMDB Explorer</h1>
         <div className="font-bold text-3xl text-white-800">
           <h1>Welcome, {userName}</h1>
@@ -51,6 +52,14 @@ export const Header = () => {
             <h1 className="mr-4 text-gray-300 text-xl">{userName}</h1>
             <button className="relative rounded-full p-2 transition hover:bg-gray-700" onClick={() => navigate("/favorites")}>
               <FaRegHeart size={ICON_SIZE} />
+              {favorites.size > 0 && (
+                <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-[10px] text-white">
+                  {favorites.size}
+                </span>
+              )}
+            </button>
+            <button className="relative rounded-full p-2 transition hover:bg-gray-700" onClick={() => navigate("/cart")}>
+              <BsCart size={ICON_SIZE} />
               {favorites.size > 0 && (
                 <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-[10px] text-white">
                   {favorites.size}

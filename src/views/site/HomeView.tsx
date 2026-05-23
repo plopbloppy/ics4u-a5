@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Button, ImageGrid } from "@/components";
+import { Button, Footer, ImageGrid } from "@/components";
 import { getImageUrl, type ImageCell, type MediaResponse, NOW_PLAYING_ENDPOINT } from "@/core";
 import { useTmdb } from "@/hooks";
 
@@ -10,7 +10,6 @@ export const HomeView = () => {
   const gridData: ImageCell[] = (data?.results.slice(0, 5) ?? []).map((result) => ({
     id: result.id,
     imageUrl: getImageUrl(result.poster_path),
-    primaryText: result.original_title,
   }));
 
   return (
@@ -20,9 +19,14 @@ export const HomeView = () => {
           <h1 className="font-bold text-5xl tracking-tight">TMDB Explorer</h1>
           <p className="text-gray-400 text-lg">Explore movies and discover people using a fast, modern interface.</p>
           <Button onClick={() => navigate("/movie/category/now-playing")}>Enter</Button>
-          <ImageGrid images={gridData}></ImageGrid>
+          <div className="scale-45">
+            <ImageGrid images={gridData}></ImageGrid>
+          </div>
         </section>
       </main>
+      <footer>
+        <Footer />
+      </footer>
     </div>
   );
 };

@@ -1,11 +1,11 @@
-import { FaHeart, FaRegHeart } from "react-icons/fa";
+import { BsCart } from "react-icons/bs";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { LinkGroup, Modal } from "@/components";
 import { getBackdropUrl, getImageUrl, ICON_SIZE, type MediaResponse, MOVIE_ENDPOINT, TV_ENDPOINT } from "@/core";
 import { useTmdb, useUserContext } from "@/hooks";
 
 export const MovieView = () => {
-  const { favorites, toggleFavorite } = useUserContext();
+  const { cart, toggleCart } = useUserContext();
   const navigate = useNavigate();
   const { id, category } = useParams();
   const endpoint = category === "movie" ? MOVIE_ENDPOINT : TV_ENDPOINT;
@@ -25,24 +25,21 @@ export const MovieView = () => {
             <div className="flex items-center justify-between">
               <h1 className="font-bold text-3xl">{data.title ?? data.name}</h1>
               <p className="font-bold text-blue-400">{data.tagline}</p>
-
-              {/* Shows cart button on movie view if it is a movie */}
               {category === "movie" && (
                 <button
                   className="rounded-full p-2 transition hover:bg-black/40"
-                  // change this to the cart option
                   onClick={() =>
-                    toggleFavorite({
+                    toggleCart({
                       id: data.id,
                       imageUrl: getImageUrl(data.poster_path),
                       primaryText: data.title ?? data.name,
                     })
                   }
                 >
-                  {favorites.has(data.id) ? (
-                    <FaHeart className="text-blue-500" size={ICON_SIZE} />
+                  {cart.has(data.id) ? (
+                    <BsCart className="text-blue-500" size={ICON_SIZE} />
                   ) : (
-                    <FaRegHeart className="text-white" size={ICON_SIZE} />
+                    <BsCart className="fill-white" size={ICON_SIZE} />
                   )}
                 </button>
               )}
