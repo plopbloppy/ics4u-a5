@@ -62,17 +62,16 @@ export const SettingsView = () => {
           {Object.entries(GENRE_MAP.movie).map(([genre, id]) => (
             <div key={id}>
               <label>
-                <input onClick={() => toggleGenres({ id, name: genre })} type="checkbox" />
+                <input checked={genres.has(id)} onClick={() => toggleGenres({ id, name: genre })} type="checkbox" />
                 {` ${genre.charAt(0).toUpperCase() + genre.slice(1)}`}
               </label>
             </div>
           ))}
           <h3 className="font-semibold text-gray-300 text-md">TV</h3>
-
           {Object.entries(GENRE_MAP.tv).map(([genre, id]) => (
             <div key={id}>
               <label>
-                <input onClick={() => toggleGenres({ id, name: genre })} type="checkbox" />
+                <input checked={genres.has(id)} onClick={() => toggleGenres({ id, name: genre })} type="checkbox" />
                 {` ${genre.charAt(0).toUpperCase() + genre.slice(1)}`}
               </label>
             </div>
