@@ -32,6 +32,11 @@ export const UserProvider = ({ children }: UserProviderProps) => {
         cloned.delete(image.id);
       } else {
         cloned.set(image.id, image);
+        setCart((prevCart) => {
+          const cart = new Map(prevCart);
+          cart.delete(image.id);
+          return cart;
+        });
       }
 
       return cloned;
@@ -46,6 +51,11 @@ export const UserProvider = ({ children }: UserProviderProps) => {
         cloned.delete(image.id);
       } else {
         cloned.set(image.id, image);
+        setFavorites((prevFavorites) => {
+          const favorites = new Map(prevFavorites);
+          favorites.delete(image.id);
+          return favorites;
+        });
       }
 
       return cloned;

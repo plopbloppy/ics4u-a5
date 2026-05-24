@@ -7,6 +7,7 @@ export const SummaryView = () => {
   const { id, category } = useParams();
   const endpoint = category === "movie" ? MOVIE_ENDPOINT : TV_ENDPOINT;
   const { data } = useTmdb<MediaResponse>(`${endpoint}/${id}`, {});
+  const genres = data?.genres?.map((genre) => genre.name).join(", ") ?? "N/A";
 
   if (!data) {
     return <p className="text-center text-gray-400">Loading...</p>;
@@ -22,8 +23,7 @@ export const SummaryView = () => {
             label="Runtime"
             value={`${data.runtime < 60 ? `0h ${data.runtime}min` : `${Math.trunc(data.runtime / 60)}h  ${data.runtime % 60}min`}`}
           />
-          {/* Fix this later */}
-          <DetailItem label="Genres" value={`genres`} />
+          <DetailItem label="Genres" value={genres} />
           <DetailItem label="Rating" value={`${Math.round(data.vote_average * 10)}%`} />
         </div>
       ) : (
