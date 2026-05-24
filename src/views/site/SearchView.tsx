@@ -40,12 +40,20 @@ export const SearchView = () => {
             <ImageOverlay actions={[favoriteAction((image: ImageCell) => favorites.has(image.id), toggleFavorite)]} image={image} />
           )}
         </ImageGrid>
-      ) : (
+      ) : type === "tv" ? (
         <ImageGrid
           images={gridData}
           onClick={(image) => {
             const search = data?.results.find((result) => result.id === image.id);
             navigate(`/${type}/${search?.id}/summary`);
+          }}
+        />
+      ) : (
+        <ImageGrid
+          images={gridData}
+          onClick={(image) => {
+            const search = data?.results.find((result) => result.id === image.id);
+            navigate(`/${type}/${search?.id}/career`);
           }}
         />
       )}

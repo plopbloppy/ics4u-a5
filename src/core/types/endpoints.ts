@@ -62,6 +62,7 @@ export type SeasonsResponse = {
 };
 
 export type CreditsResponse = {
+  // Career View props
   cast: Array<{
     id: number;
     name: string;
@@ -70,21 +71,24 @@ export type CreditsResponse = {
     character: string;
 
     title: string;
-    poster_path: string | null;
+    poster_path: string;
   }>;
+};
 
-  person: Array<{
-    person_id: number;
-    name: string;
-    place_of_birth: string;
-    birthday: string;
-    biography: string;
-    profile_path: string | null;
-  }>;
+export type PersonResponse = {
+  person_id: number;
+  name: string;
+  place_of_birth: string;
+  birthday: string;
+  deathday: string;
+  known_for_department: string;
+  biography: string;
+  profile_path: string;
+
   profiles: Array<{
     file_path: string;
   }>;
-};
+}
 
 export type ReviewsResponse = {
   results: Array<{
