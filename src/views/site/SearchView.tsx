@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ImageGrid, ImageOverlay, Pagination } from "@/components";
 import { favoriteAction, getImageUrl, type ImageCell, RATE_LIMIT_DELAY, SEARCH_ENDPOINT, type SearchResponse } from "@/core";
@@ -13,10 +13,16 @@ export const SearchView = () => {
   const type = searchparams.get("type") ?? "movie";
   const debouncedQuery = useDebounce(query, RATE_LIMIT_DELAY);
   const { data } = useTmdb<SearchResponse>(`${SEARCH_ENDPOINT}/${type}`, { page, query: debouncedQuery });
+  const prevQuery = useRef(query);
+  const prevType = useRef(type);
 
   useEffect(() => {
-    setPage(1);
-  }, []);
+    if (prevQuery.current !== query || prevType.current !== type) {
+      setPage(1);
+      prevQuery.current = query;
+      prevType.current = type;
+    }
+  }, [query, type]);
 
   const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
