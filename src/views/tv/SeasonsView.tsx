@@ -21,6 +21,7 @@ export const SeasonsView = () => {
   const gridData: ImageCell[] = (data?.seasons ?? []).map((season) => ({
     id: season.id,
     imageUrl: getImageUrl(season.poster_path ?? IMAGE_PLACEHOLDER),
+    media: "tv",
     primaryText: `${data?.name} - ${season.name}`,
     secondaryText: calculatePrice(season.air_date),
   }));

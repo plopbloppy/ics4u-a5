@@ -33,6 +33,7 @@ export const MoviesView = () => {
   const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
     imageUrl: getImageUrl(result.poster_path),
+    media: "movie",
     primaryText: result.original_title,
     secondaryText: calculatePrice(result.release_date),
   }));

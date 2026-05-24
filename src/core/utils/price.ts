@@ -20,3 +20,10 @@ export function calculateTaxes(price: string): string {
   const taxes = numericPrice * taxRate;
   return `$${taxes.toFixed(2)}`;
 }
+
+export function subTotal(price: string, taxes: string): string {
+  const numericPrice = Number(price.replace("$", ""));
+  const numericTaxes = Number(taxes.replace("$", ""));
+  const total = numericPrice + numericTaxes;
+  return `$${total.toFixed(2)}`;
+}

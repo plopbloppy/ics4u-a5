@@ -1,6 +1,6 @@
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ButtonGroup, ImageGrid, ImageOverlay, LinkGroup } from "@/components";
-import { favoriteAction, getImageUrl, type ImageCell, type MediaResponse, TRENDING_ENDPOINT } from "@/core";
+import { favoriteAction, getImageUrl, type ImageCell, type Media, type MediaResponse, TRENDING_ENDPOINT } from "@/core";
 import { useTmdb, useUserContext } from "@/hooks";
 
 export const TrendingView = () => {
@@ -11,9 +11,10 @@ export const TrendingView = () => {
   const interval = searchParams.get("interval") || "day";
   const { data } = useTmdb<MediaResponse>(`${TRENDING_ENDPOINT}/${category}/${interval}`, { time_window: interval });
 
-  const gridData = (data?.results ?? []).map((result) => ({
+  const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
     imageUrl: getImageUrl(result.poster_path),
+    media: category as Media,
     primaryText: result.original_title ?? result.original_name,
   }));
 
