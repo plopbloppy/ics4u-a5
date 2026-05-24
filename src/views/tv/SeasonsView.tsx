@@ -1,15 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { ImageGrid, ImageOverlay } from "@/components";
-import {
-  calculatePrice,
-  cartAction,
-  favoriteAction,
-  getImageUrl,
-  IMAGE_PLACEHOLDER,
-  type ImageCell,
-  type SeasonsResponse,
-  TV_ENDPOINT,
-} from "@/core";
+import { calculatePrice, cartAction, favoriteAction, getImageUrl, type ImageCell, type SeasonsResponse, TV_ENDPOINT } from "@/core";
 import { useTmdb, useUserContext } from "@/hooks";
 
 export const SeasonsView = () => {
@@ -20,7 +11,7 @@ export const SeasonsView = () => {
 
   const gridData: ImageCell[] = (data?.seasons ?? []).map((season) => ({
     id: season.id,
-    imageUrl: getImageUrl(season.poster_path ?? IMAGE_PLACEHOLDER),
+    imageUrl: getImageUrl(season.poster_path),
     media: "tv",
     primaryText: `${data?.name} - ${season.name}`,
     secondaryText: calculatePrice(season.air_date),
@@ -41,10 +32,13 @@ export const SeasonsView = () => {
           }}
         >
           {(image) => (
-            <>
-              <ImageOverlay actions={[cartAction((image: ImageCell) => cart.has(image.id), toggleCart)]} image={image} />
-              <ImageOverlay actions={[favoriteAction((image: ImageCell) => favorites.has(image.id), toggleFavorite)]} image={image} />s
-            </>
+            <ImageOverlay
+              actions={[
+                cartAction((image: ImageCell) => cart.has(image.id), toggleCart),
+                favoriteAction((image: ImageCell) => favorites.has(image.id), toggleFavorite),
+              ]}
+              image={image}
+            />
           )}
         </ImageGrid>
       ) : (
