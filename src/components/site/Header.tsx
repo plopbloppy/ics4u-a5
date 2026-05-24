@@ -1,25 +1,18 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { BsCart } from "react-icons/bs";
 import { FaRegHeart } from "react-icons/fa";
 import { GoGear } from "react-icons/go";
 import { useNavigate } from "react-router-dom";
-
 import { ButtonGroup, LinkGroup, SearchBar } from "@/components/index";
-import { ICON_SIZE, RATE_LIMIT_DELAY } from "@/core";
+import { ICON_SIZE, type Media, RATE_LIMIT_DELAY } from "@/core";
 import { useDebounce, useUserContext } from "@/hooks";
 
 export const Header = () => {
   const navigate = useNavigate();
   const { userName, cart, favorites } = useUserContext();
-  const [query, setQuery] = useState("");
-  const [type, setType] = useState("movie");
+  const [query, setQuery] = useState<string>("");
+  const [type, setType] = useState<string>("movie");
   const debouncedQuery = useDebounce(query, RATE_LIMIT_DELAY);
-
-  useEffect(() => {
-    if (debouncedQuery) {
-      navigate(`/search?q=${debouncedQuery}&type=${type}`);
-    }
-  }, [debouncedQuery, type, navigate]);
 
   return (
     <header className="mx-auto max-w-7xl space-y-2 p-5">
@@ -46,9 +39,18 @@ export const Header = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <SearchBar onChange={(query) => setQuery(query)} value={query} />
+          <SearchBar
+            onChange={(query) => {
+              setQuery(query);
+              navigate(`/search?q=${query}&type=${type}`);
+            }}
+            value={query}
+          />
           <ButtonGroup
-            onClick={(type) => setType(type)}
+            onClick={(type) => {
+              setType(type as Media);
+              navigate(`/search?q=${debouncedQuery}&type=${type}`);
+            }}
             options={[
               { label: "Movies", value: "movie" },
               { label: "TV", value: "tv" },
