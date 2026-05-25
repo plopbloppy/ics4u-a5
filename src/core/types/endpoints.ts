@@ -88,7 +88,7 @@ export type PersonResponse = {
   profiles: Array<{
     file_path: string;
   }>;
-}
+};
 
 export type ReviewsResponse = {
   results: Array<{

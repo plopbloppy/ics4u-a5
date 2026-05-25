@@ -12,8 +12,10 @@ export const FavoritesView = () => {
   return (
     <section className="mx-auto max-w-300 space-y-5 p-5">
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="font-bold text-3xl">Favorites</h1>
-        <h3 className="font-bold text-2xl text-gray-100">{interval === "tv" ? "TV Shows" : "Movies"}</h3>
+        <div className="items-left flex flex-col gap-4">
+          <h1 className="font-bold text-3xl">Favorites</h1>
+          <h2 className="font-semibold text-gray-300 text-xl">{interval === "tv" ? "TV Shows" : "Movies"}</h2>
+        </div>
         <ButtonGroup
           onClick={(value) => setInterval(value as Media)}
           options={[
@@ -29,7 +31,7 @@ export const FavoritesView = () => {
         <ImageGrid
           images={Array.from(favorites.values()).filter((image) => image.media === interval)}
           onClick={(image) => {
-            navigate(`/${image.media}/${image.id}/summary`);
+            navigate(interval === "movie" ? `/${image.media}/${image.id}/summary` : `/${image.media}/${image.id}/seasons`);
           }}
         >
           {(image) => (

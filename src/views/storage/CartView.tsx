@@ -1,56 +1,70 @@
 import { FaRegHeart, FaRegTrashCan } from "react-icons/fa6";
-import { useNavigate } from "react-router-dom";
-import { ImageGrid } from "@/components";
-import { cartAction, favoriteAction, type ImageCell } from "@/core";
+import { calculatePrice, type ImageCell } from "@/core";
 import { useUserContext } from "@/hooks";
 
 export const CartView = () => {
-  const navigate = useNavigate();
-  const { cart, toggleCart, favorites, toggleFavorite } = useUserContext();
+  const { cart, toggleCart, toggleFavorite } = useUserContext();
+  const items = Array.from(cart.values());
 
   return (
-    <section className="mx-auto max-w-300 space-y-5 p-5">
-      <div className="mb-4 flex items-center justify-between">
+    <section className="mx-auto max-w-6xl space-y-6 p-5">
+      <div className="flex items-center justify-between">
         <h1 className="font-bold text-3xl">Cart</h1>
+
+        <button className="rounded-lg bg-red-500 px-4 py-2 text-white hover:bg-red-600">Empty Cart</button>
       </div>
-      {cart.size === 0 ? (
+
+      {items.length === 0 ? (
         <p className="mt-10 text-gray-400">Your cart is empty.</p>
       ) : (
-        <>
-          <div className="col col-span-5 items-center gap-4">
-            <h1 className="font-bold text-3xl">Items</h1>
-            <ImageGrid images={Array.from(cart.values())} onClick={(image) => navigate(`/movie/${image.id}/credits`)}>
-              {() => (
-                <>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      cartAction((image: ImageCell) => cart.has(image.id), toggleCart);
-                    }}
-                  >
-                    <FaRegTrashCan />
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      favoriteAction((image: ImageCell) => favorites.has(image.id), toggleFavorite);
-                    }}
-                  >
+        <div className="rounded-xl border border-white/10 bg-black/20">
+          <div className="grid grid-cols-12 border-white/10 border-b p-4 font-semibold text-gray-300 text-sm">
+            <div className="col-span-6">Items</div>
+            <div className="col-span-2 text-center">Type</div>
+            <div className="col-span-2 text-center">Price</div>
+            <div className="col-span-2 text-right">Action</div>
+          </div>
+
+          <div className="divide-y divide-white/10">
+            {items.map((image: ImageCell) => (
+              <div className="grid grid-cols-12 items-center p-4" key={image.id}>
+                <div className="col-span-6 flex items-center gap-4">
+                  <img className="h-20 w-14 rounded-md object-cover" src={image.imageUrl} />
+                  <div>
+                    <p className="font-semibold text-white">{image.primaryText}</p>
+                  </div>
+                </div>
+
+                <div className="col-span-2 text-center text-gray-300">{image.media ?? "Movie"}</div>
+                <div className="col-span-2 text-center text-white">
+                  {image.secondaryText === undefined ? "n/a" : calculatePrice(image.secondaryText)}
+                </div>
+
+                {/* buttons */}
+                <div className="col-span-2 flex justify-end gap-3 text-gray-300">
+                  <button className="hover:text-pink-400" onClick={() => toggleFavorite(image)}>
                     <FaRegHeart />
                   </button>
-                </>
-              )}
-            </ImageGrid>
+                  <button className="hover:text-red-400" onClick={() => toggleCart(image)}>
+                    <FaRegTrashCan />
+                  </button>
+                </div>
+              </div>
+            ))}
+
+            <div className="space-y-2 border-white/10 border-t p-4 text-right">
+              <p className="text-gray-300">
+                Subtotal: <span className="text-white">$32.98</span>
+              </p>
+              <p className="text-gray-300">
+                Taxes: <span className="text-white">$4.29</span>
+              </p>
+              <p className="font-bold text-lg text-white">
+                Total: <span className="text-blue-400">$37.27</span>
+              </p>
+            </div>
           </div>
-          <div className="col items-right col-span-5 gap-4">
-            <h1 className="font-bold text-3xl">Type</h1>
-            <p className="text-gray-400 text-sm">{}</p>
-            <h1 className="font-bold text-3xl">Price</h1>
-            <p className="text-gray-400 text-sm">{}</p>
-            <h1 className="font-bold text-3xl">Action</h1>
-            <p className="text-gray-400 text-sm">{}</p>
-          </div>
-        </>
+        </div>
       )}
     </section>
   );

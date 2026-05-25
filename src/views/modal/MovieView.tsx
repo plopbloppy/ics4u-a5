@@ -1,17 +1,7 @@
 import { BsCart } from "react-icons/bs";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
-import { ImageOverlay, LinkGroup, Modal } from "@/components";
-import {
-  cartAction,
-  getBackdropUrl,
-  getImageUrl,
-  ICON_SIZE,
-  type ImageCell,
-  type Media,
-  type MediaResponse,
-  MOVIE_ENDPOINT,
-  TV_ENDPOINT,
-} from "@/core";
+import { LinkGroup, Modal } from "@/components";
+import { getBackdropUrl, getImageUrl, ICON_SIZE, type MediaResponse, MOVIE_ENDPOINT, TV_ENDPOINT } from "@/core";
 import { useTmdb, useUserContext } from "@/hooks";
 
 export const MovieView = () => {
@@ -33,9 +23,8 @@ export const MovieView = () => {
           <img alt={data.title ?? data.name} className="w-50 rounded-xl object-cover" src={getImageUrl(data.poster_path)} />
           <div className="grid min-h-0 grid-rows-[auto_1fr]">
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="items-left flex flex-col justify-between">
                 <h1 className="font-bold text-3xl">{data.title ?? data.name}</h1>
-
                 <div className="flex items-center justify-between">
                   <h2 className="font-bold text-blue-400 text-md">{data.tagline}</h2>
                 </div>
@@ -49,6 +38,7 @@ export const MovieView = () => {
                       id: data.id,
                       imageUrl: getImageUrl(data.poster_path),
                       primaryText: data.title ?? data.name,
+                      secondaryText: data.release_date ?? data.first_air_date,
                     })
                   }
                 >

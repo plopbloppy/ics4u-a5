@@ -1,4 +1,3 @@
-import { FaBirthdayCake, FaLocationArrow } from "react-icons/fa";
 import { Outlet, useParams } from "react-router-dom";
 import { DetailItem, LinkGroup } from "@/components";
 import type { PersonResponse } from "@/core";
