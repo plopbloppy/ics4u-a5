@@ -1,7 +1,6 @@
-import { BsCart } from "react-icons/bs";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
-import { LinkGroup, Modal } from "@/components";
-import { getBackdropUrl, getImageUrl, ICON_SIZE, type MediaResponse, MOVIE_ENDPOINT, TV_ENDPOINT } from "@/core";
+import { ImageOverlay, LinkGroup, Modal } from "@/components";
+import { calculatePrice, cartAction, getBackdropUrl, getImageUrl, type MediaResponse, MOVIE_ENDPOINT, TV_ENDPOINT } from "@/core";
 import { useTmdb, useUserContext } from "@/hooks";
 
 export const MovieView = () => {
@@ -22,33 +21,38 @@ export const MovieView = () => {
         <div className="grid min-h-0 grid-cols-[auto_1fr] gap-5 p-5">
           <img alt={data.title ?? data.name} className="w-50 rounded-xl object-cover" src={getImageUrl(data.poster_path)} />
           <div className="grid min-h-0 grid-rows-[auto_1fr]">
-            <div className="space-y-4">
-              <div className="items-left flex flex-col justify-between">
-                <h1 className="font-bold text-3xl">{data.title ?? data.name}</h1>
-                <div className="flex items-center justify-between">
+            <div className="space-y-2.5">
+              <div className="space-y-2">
+                <div className="flex items-start justify-between gap-2.5">
+                  <h1 className="font-bold text-3xl">{data.title ?? data.name}</h1>
+
+                  {category === "movie" && (
+                    <div className="relative ml-auto -translate-x-10">
+                      <ImageOverlay
+                        actions={[cartAction((image) => cart.has(image.id), toggleCart)]}
+                        image={{
+                          id: data.id,
+                          imageUrl: getImageUrl(data.poster_path),
+                          media: category,
+                          primaryText: data.title ?? data.name,
+                          secondaryText:
+                            category === "movie" && data.release_date ? `$${calculatePrice(data.release_date)}` : data.first_air_date,
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-start justify-between gap-1.5">
                   <h2 className="font-bold text-blue-400 text-md">{data.tagline}</h2>
+
+                  {category === "movie" && (
+                    <div className="flex justify-end leading-none">
+                      <p className="font-semibold text-blue-400 text-lg">{calculatePrice(data.release_date)}</p>
+                    </div>
+                  )}
                 </div>
               </div>
-
-              {category === "movie" && (
-                <button
-                  className="rounded-full p-2 transition hover:bg-black/40"
-                  onClick={() =>
-                    toggleCart({
-                      id: data.id,
-                      imageUrl: getImageUrl(data.poster_path),
-                      primaryText: data.title ?? data.name,
-                      secondaryText: data.release_date ?? data.first_air_date,
-                    })
-                  }
-                >
-                  {cart.has(data.id) ? (
-                    <BsCart className="text-blue-500" size={ICON_SIZE} />
-                  ) : (
-                    <BsCart className="fill-white" size={ICON_SIZE} />
-                  )}
-                </button>
-              )}
 
               <div className="border-black border-b pb-3">
                 <LinkGroup
@@ -63,7 +67,7 @@ export const MovieView = () => {
               </div>
             </div>
 
-            <div className="min-h-0 overflow-y-auto pt-4">
+            <div className="min-h-0 overflow-y-auto pt-0">
               <Outlet />
             </div>
           </div>

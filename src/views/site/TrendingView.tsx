@@ -16,9 +16,7 @@ export const TrendingView = () => {
     imageUrl: getImageUrl(result.poster_path),
     media: category as Media,
     primaryText: result.original_title ?? result.original_name,
-    secondaryText: category === "movie" && result.release_date
-    ? `$${calculatePrice(result.release_date)}`
-    : undefined,
+    secondaryText: category === "movie" && result.release_date ? `${calculatePrice(result.release_date)}` : undefined,
   }));
 
   if (!data) {

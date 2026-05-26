@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { FaRegHeart, FaRegTrashCan } from "react-icons/fa6";
-import { calculatePrice, type ImageCell } from "@/core";
+import type { ImageCell } from "@/core";
 import { useUserContext } from "@/hooks";
 
 export const CartView = () => {
@@ -8,15 +8,15 @@ export const CartView = () => {
   const items = Array.from(cart.values());
 
   const subtotal = useMemo(() => {
-    return items.reduce((sum, item) => sum + calculatePrice(item.secondaryText ?? ""), 0);
+    return items.reduce((sum, item) => sum + Number(item.secondaryText?.replace("$", "") ?? ""), 0);
   }, [items]);
 
   const taxes = useMemo(() => {
-    return Number(items.reduce((sum, item) => sum + calculatePrice(item.secondaryText ?? "") * 0.13, 0)).toFixed(2);
+    return Number(items.reduce((sum, item) => sum + Number(item.secondaryText?.replace("$", "") ?? "") * 0.13, 0)).toFixed(2);
   }, [items]);
 
   const total = useMemo(() => {
-    return Number(items.reduce((sum, item) => sum + calculatePrice(item.secondaryText ?? "") * 1.13, 0)).toFixed(2);
+    return Number(items.reduce((sum, item) => sum + Number(item.secondaryText?.replace("$", "") ?? "") * 1.13, 0)).toFixed(2);
   }, [items]);
 
   return (
@@ -48,11 +48,8 @@ export const CartView = () => {
                   </div>
                 </div>
 
-              {/* PRICES FOR TV SHOWS ARE NOT RIGHT */}
                 <div className="col-span-2 text-center text-gray-300">{image.media === "movie" ? "Movie" : "TV Show"}</div>
-                <div className="col-span-2 text-center text-white">
-                  {image.secondaryText === undefined ? "n/a" : `$${calculatePrice(image.secondaryText)}`}
-                </div>
+                <div className="col-span-2 text-center text-white">{image.secondaryText}</div>
 
                 {/* buttons */}
                 <div className="col-span-2 flex justify-end gap-3 text-gray-300">

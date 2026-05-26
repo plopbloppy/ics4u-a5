@@ -15,18 +15,17 @@ export const Header = () => {
   const debouncedQuery = useDebounce(query, RATE_LIMIT_DELAY);
 
   return (
-    <header className="mx-auto max-w-7xl space-y-2 p-5">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          <div className="flex flex-col">
+    <header className="mx-auto max-w-7xl px-5 pt-5">
+      <div className="grid grid-cols-2 items-start -gap-1">
+        <div className="space-y-3">
+          <div className="-translate-x-20">
             <h1 className="font-bold text-2xl text-white">TMDB Explorer</h1>
-
-            <h2 className="mt-2 font-bold text-3xl text-white tracking-tight">
+            <h2 className="mt-1 translate-y-3 font-bold text-3xl text-white tracking-tight">
               Welcome, <span className="text-blue-500">{userName}</span>
             </h2>
           </div>
 
-          <nav className="flex gap-3">
+          <div className="translate-x-27 -translate-y-21">
             <LinkGroup
               options={[
                 { label: "Movies", match: "/movie/category/:category", to: "/movie/category/now-playing" },
@@ -35,32 +34,34 @@ export const Header = () => {
                 { label: "Genre", match: "genre/:category/:genre", to: "/genre/movie/action" },
               ]}
             />
-          </nav>
+          </div>
         </div>
+        <div className="flex translate-x-20 flex-col items-end gap-3">
+          <div className="flex items-center gap-3">
+            <SearchBar
+              onChange={(q) => {
+                setQuery(q);
+                navigate(`/search?q=${q}&type=${type}`);
+              }}
+              value={query}
+            />
 
-        <div className="flex items-center gap-3">
-          <SearchBar
-            onChange={(query) => {
-              setQuery(query);
-              navigate(`/search?q=${query}&type=${type}`);
-            }}
-            value={query}
-          />
-          <ButtonGroup
-            onClick={(type) => {
-              setType(type as Media);
-              navigate(`/search?q=${debouncedQuery}&type=${type}`);
-            }}
-            options={[
-              { label: "Movies", value: "movie" },
-              { label: "TV", value: "tv" },
-              { label: "Person", value: "person" },
-            ]}
-            value={type}
-          />
+            <ButtonGroup
+              onClick={(t) => {
+                setType(t as Media);
+                navigate(`/search?q=${debouncedQuery}&type=${t}`);
+              }}
+              options={[
+                { label: "Movies", value: "movie" },
+                { label: "TV", value: "tv" },
+                { label: "Person", value: "person" },
+              ]}
+              value={type}
+            />
+          </div>
 
           <div className="flex items-center gap-2">
-            <button className="relative rounded-full p-2 transition hover:bg-gray-700" onClick={() => navigate("/favorites")}>
+            <button className="relative rounded-full p-2 hover:bg-gray-700" onClick={() => navigate("/favorites")}>
               <FaRegHeart size={ICON_SIZE} />
               {favorites.size !== 0 && (
                 <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-[10px] text-white">
@@ -69,7 +70,7 @@ export const Header = () => {
               )}
             </button>
 
-            <button className="relative rounded-full p-2 transition hover:bg-gray-700" onClick={() => navigate("/cart")}>
+            <button className="relative rounded-full p-2 hover:bg-gray-700" onClick={() => navigate("/cart")}>
               <BsCart size={ICON_SIZE} />
               {cart.size !== 0 && (
                 <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-[10px] text-white">
@@ -78,12 +79,13 @@ export const Header = () => {
               )}
             </button>
 
-            <button className="relative rounded-full p-2 transition hover:bg-gray-700" onClick={() => navigate("/settings")}>
+            <button className="relative rounded-full p-2 hover:bg-gray-700" onClick={() => navigate("/settings")}>
               <GoGear size={ICON_SIZE} />
             </button>
           </div>
         </div>
       </div>
+      <div className="mt-4 -ml-[calc(50vw-50%)] w-screen -translate-y-5 border-white/10 border-b" />
     </header>
   );
 };

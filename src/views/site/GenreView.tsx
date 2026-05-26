@@ -1,12 +1,21 @@
 import { useState } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { ImageGrid, ImageOverlay, LinkGroup, Pagination } from "@/components";
-import { calculatePrice, DISCOVER_ENDPOINT, favoriteAction, GENRE_MAP, getImageUrl, type ImageCell, type MediaResponse } from "@/core";
+import {
+  calculatePrice,
+  DISCOVER_ENDPOINT,
+  favoriteAction,
+  GENRE_MAP,
+  getImageUrl,
+  type ImageCell,
+  type Media,
+  type MediaResponse,
+} from "@/core";
 import { useTmdb, useUserContext } from "@/hooks";
 
 export const GenreView = () => {
   const navigate = useNavigate();
-  const { category, genre } = useParams() as any;
+  const { category, genre } = useParams() as { category: Media; genre: string };
   const { favorites, toggleFavorite } = useUserContext();
   const [page, setPage] = useState<number>(1);
   const genreOptions = Object.keys(category === "movie" ? GENRE_MAP.movie : GENRE_MAP.tv).map((genre) => ({
@@ -16,6 +25,7 @@ export const GenreView = () => {
 
   const { data } = useTmdb<MediaResponse>(`${DISCOVER_ENDPOINT}/${category}`, {
     page,
+    // biome-ignore lint/suspicious/noExplicitAny: <GENRE_MAP is an index type so any is used here>
     with_genres: (GENRE_MAP as any)[category][genre],
   });
 
