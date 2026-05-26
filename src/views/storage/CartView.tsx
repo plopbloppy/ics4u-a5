@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { FaRegHeart, FaRegTrashCan } from "react-icons/fa6";
 import { calculatePrice, type ImageCell } from "@/core";
 import { useUserContext } from "@/hooks";
@@ -48,9 +48,10 @@ export const CartView = () => {
                   </div>
                 </div>
 
-                <div className="col-span-2 text-center text-gray-300">{image.media ?? "Movie"}</div>
+              {/* PRICES FOR TV SHOWS ARE NOT RIGHT */}
+                <div className="col-span-2 text-center text-gray-300">{image.media === "movie" ? "Movie" : "TV Show"}</div>
                 <div className="col-span-2 text-center text-white">
-                  {image.secondaryText === undefined ? "n/a" : calculatePrice(image.secondaryText)}
+                  {image.secondaryText === undefined ? "n/a" : `$${calculatePrice(image.secondaryText)}`}
                 </div>
 
                 {/* buttons */}

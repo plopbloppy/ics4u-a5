@@ -13,17 +13,3 @@ export function calculatePrice(age: string): number {
     return Number((basePrice - ageInYears).toFixed(2));
   }
 }
-
-export function calculateTaxes(price: string): string {
-  const taxRate = 0.13;
-  const numericPrice = Number(price.replace("$", ""));
-  const taxes = numericPrice * taxRate;
-  return `$${taxes.toFixed(2)}`;
-}
-
-export function subTotal(price: string, taxes: string): string {
-  const numericPrice = Number(price.replace("$", ""));
-  const numericTaxes = Number(taxes.replace("$", ""));
-  const total = numericPrice + numericTaxes;
-  return `$${total.toFixed(2)}`;
-}

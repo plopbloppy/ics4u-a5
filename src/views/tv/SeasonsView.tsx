@@ -14,7 +14,8 @@ export const SeasonsView = () => {
     imageUrl: getImageUrl(season.poster_path),
     media: "tv",
     primaryText: `${data?.name} - ${season.name}`,
-    secondaryText: season.air_date ? `${calculatePrice(season.air_date)}` : undefined,
+    secondaryText: season.air_date ? `$${calculatePrice(season.air_date)}` : undefined,
+    tvId: Number(id),
   }));
 
   if (!data) {

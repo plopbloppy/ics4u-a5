@@ -20,7 +20,7 @@ export const FavoritesView = () => {
           onClick={(value) => setInterval(value as Media)}
           options={[
             { label: "Movies", value: "movie" },
-            { label: "Tv", value: "tv" },
+            { label: "TV", value: "tv" },
           ]}
           value={interval}
         />
@@ -31,7 +31,7 @@ export const FavoritesView = () => {
         <ImageGrid
           images={Array.from(favorites.values()).filter((image) => image.media === interval)}
           onClick={(image) => {
-            navigate(interval === "movie" ? `/${image.media}/${image.id}/summary` : `/${image.media}/${image.id}/seasons`);
+            navigate(interval === "movie" ? `/${image.media}/${image}/summary` : `/${image.media}/${image.tvId}/seasons`);
           }}
         >
           {(image) => (

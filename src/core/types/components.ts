@@ -8,6 +8,7 @@ export type ImageCell = {
   primaryText?: string;
   secondaryText?: string;
   media?: Media;
+  tvId?: number;
 };
 
 export type ImageAction = {
