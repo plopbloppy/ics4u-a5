@@ -68,6 +68,7 @@ export const SettingsView = () => {
                   checked={preferences.movie.includes(genre)}
                   onChange={() =>
                     setPreferences({
+                      // spreads the array and adds it if it doesn't exist, otherwise filters it out
                       ...preferences,
                       movie: preferences.movie.includes(genre)
                         ? preferences.movie.filter((g) => g !== genre)

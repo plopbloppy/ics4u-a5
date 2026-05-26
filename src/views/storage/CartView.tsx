@@ -1,3 +1,4 @@
+import { useMemo, useState } from "react";
 import { FaRegHeart, FaRegTrashCan } from "react-icons/fa6";
 import { calculatePrice, type ImageCell } from "@/core";
 import { useUserContext } from "@/hooks";
@@ -5,6 +6,18 @@ import { useUserContext } from "@/hooks";
 export const CartView = () => {
   const { cart, toggleCart, toggleFavorite } = useUserContext();
   const items = Array.from(cart.values());
+
+  const subtotal = useMemo(() => {
+    return items.reduce((sum, item) => sum + calculatePrice(item.secondaryText ?? ""), 0);
+  }, [items]);
+
+  const taxes = useMemo(() => {
+    return Number(items.reduce((sum, item) => sum + calculatePrice(item.secondaryText ?? "") * 0.13, 0)).toFixed(2);
+  }, [items]);
+
+  const total = useMemo(() => {
+    return Number(items.reduce((sum, item) => sum + calculatePrice(item.secondaryText ?? "") * 1.13, 0)).toFixed(2);
+  }, [items]);
 
   return (
     <section className="mx-auto max-w-6xl space-y-6 p-5">
@@ -36,7 +49,9 @@ export const CartView = () => {
                 </div>
 
                 <div className="col-span-2 text-center text-gray-300">{image.media ?? "Movie"}</div>
-                <div className="col-span-2 text-center text-white">{image.secondaryText === undefined ? "n/a" : image.secondaryText}</div>
+                <div className="col-span-2 text-center text-white">
+                  {image.secondaryText === undefined ? "n/a" : calculatePrice(image.secondaryText)}
+                </div>
 
                 {/* buttons */}
                 <div className="col-span-2 flex justify-end gap-3 text-gray-300">
@@ -52,13 +67,13 @@ export const CartView = () => {
 
             <div className="space-y-2 border-white/10 border-t p-4 text-right">
               <p className="text-gray-300">
-                Subtotal: <span className="text-white">$32.98</span>
+                Subtotal: <span className="text-white">${subtotal}</span>
               </p>
               <p className="text-gray-300">
-                Taxes: <span className="text-white">$4.29</span>
+                Taxes: <span className="text-white">${taxes}</span>
               </p>
               <p className="font-bold text-lg text-white">
-                Total: <span className="text-blue-400">$37.27</span>
+                Total: <span className="text-blue-400">${total}</span>
               </p>
             </div>
           </div>

@@ -35,7 +35,7 @@ export const MoviesView = () => {
     imageUrl: getImageUrl(result.poster_path),
     media: "movie",
     primaryText: result.original_title,
-    secondaryText: calculatePrice(result.release_date),
+    secondaryText: `$${calculatePrice(result.release_date)}`,
   }));
 
   if (!data) {

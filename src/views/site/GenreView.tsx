@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { ImageGrid, ImageOverlay, LinkGroup, Pagination } from "@/components";
-import { DISCOVER_ENDPOINT, favoriteAction, GENRE_MAP, getImageUrl, type ImageCell, type MediaResponse } from "@/core";
+import { calculatePrice, DISCOVER_ENDPOINT, favoriteAction, GENRE_MAP, getImageUrl, type ImageCell, type MediaResponse } from "@/core";
 import { useTmdb, useUserContext } from "@/hooks";
 
 export const GenreView = () => {
@@ -23,6 +23,7 @@ export const GenreView = () => {
     id: result.id,
     imageUrl: getImageUrl(result.poster_path),
     primaryText: result.original_title ?? result.original_name,
+    secondaryText: category === "movie" && result.release_date ? `$${calculatePrice(result.release_date)}` : undefined,
   }));
 
   if (!data) {

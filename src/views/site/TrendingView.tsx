@@ -1,6 +1,6 @@
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ButtonGroup, ImageGrid, ImageOverlay, LinkGroup } from "@/components";
-import { favoriteAction, getImageUrl, type ImageCell, type Media, type MediaResponse, TRENDING_ENDPOINT } from "@/core";
+import { calculatePrice, favoriteAction, getImageUrl, type ImageCell, type Media, type MediaResponse, TRENDING_ENDPOINT } from "@/core";
 import { useTmdb, useUserContext } from "@/hooks";
 
 export const TrendingView = () => {
@@ -16,6 +16,9 @@ export const TrendingView = () => {
     imageUrl: getImageUrl(result.poster_path),
     media: category as Media,
     primaryText: result.original_title ?? result.original_name,
+    secondaryText: category === "movie" && result.release_date
+    ? `$${calculatePrice(result.release_date)}`
+    : undefined,
   }));
 
   if (!data) {

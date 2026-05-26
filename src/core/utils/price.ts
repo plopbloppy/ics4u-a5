@@ -1,4 +1,4 @@
-export function calculatePrice(age: string): string {
+export function calculatePrice(age: string): number {
   const CURRENT_YEAR = 2026;
   const year = Number(age.slice(0, 4));
   const ageInYears = CURRENT_YEAR - year;
@@ -6,11 +6,11 @@ export function calculatePrice(age: string): string {
   const minPrice = 4.99;
 
   if (ageInYears < 0) {
-    return `$${basePrice}`;
+    return basePrice;
   } else if (ageInYears >= 15) {
-    return `$${minPrice}`;
+    return minPrice;
   } else {
-    return `$${(basePrice - ageInYears).toFixed(2)}`;
+    return Number((basePrice - ageInYears).toFixed(2));
   }
 }
 
