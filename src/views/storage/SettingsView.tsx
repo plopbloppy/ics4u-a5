@@ -4,9 +4,11 @@ import { GENRE_MAP } from "@/core";
 import { useUserContext } from "@/hooks";
 
 export const SettingsView = () => {
-  const { userName, prevUserName, setUserName, genres, toggleGenres } = useUserContext();
+  const { userName, prevUserName, setUserName, preferences, setPreferences } = useUserContext();
   const [value, setValue] = useState(userName);
   const [error, setError] = useState("");
+  const movie = Object.entries(GENRE_MAP.movie);
+  const tv = Object.entries(GENRE_MAP.tv);
 
   return (
     <section className="mx-auto max-w-7xl space-y-5 p-5">
@@ -59,21 +61,41 @@ export const SettingsView = () => {
         </div>
         <div className="space-3">
           <h3 className="font-semibold text-gray-300 text-md">Movies</h3>
-          {Object.entries(GENRE_MAP.movie).map(([genre, id]) => (
+          {movie.map(([genre, id]) => (
             <div key={id}>
               <label>
-                <input checked={genres.has(id)} onClick={() => toggleGenres({ id, media: "movie", name: genre })} type="checkbox" />
+                <input
+                  checked={preferences.movie.includes(genre)}
+                  onChange={() =>
+                    setPreferences({
+                      ...preferences,
+                      movie: preferences.movie.includes(genre)
+                        ? preferences.movie.filter((g) => g !== genre)
+                        : [...preferences.movie, genre],
+                    })
+                  }
+                  type="checkbox"
+                />
                 {` ${genre.charAt(0).toUpperCase() + genre.slice(1)}`}
               </label>
             </div>
           ))}
+
           <h3 className="font-semibold text-gray-300 text-md">TV</h3>
-          {Object.entries(GENRE_MAP.tv).map(([genre, id]) => (
+          {tv.map(([genre, id]) => (
             <div key={id}>
               <label>
-                <input checked={genres.has(id)} onClick={() => toggleGenres({ id, media: "tv", name: genre })} type="checkbox" />
+                <input
+                  checked={preferences.tv.includes(genre)}
+                  onChange={() =>
+                    setPreferences({
+                      ...preferences,
+                      tv: preferences.tv.includes(genre) ? preferences.tv.filter((g) => g !== genre) : [...preferences.tv, genre],
+                    })
+                  }
+                  type="checkbox"
+                />
                 {` ${genre.charAt(0).toUpperCase() + genre.slice(1)}`}
-                {/* {genres.size === 0 && <span className="ml-2 text-gray-400 text-xs italic">You must select at least one tv genre</span>} */}
               </label>
             </div>
           ))}

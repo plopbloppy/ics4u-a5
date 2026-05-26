@@ -36,9 +36,7 @@ export const CartView = () => {
                 </div>
 
                 <div className="col-span-2 text-center text-gray-300">{image.media ?? "Movie"}</div>
-                <div className="col-span-2 text-center text-white">
-                  {image.secondaryText === undefined ? "n/a" : calculatePrice(image.secondaryText)}
-                </div>
+                <div className="col-span-2 text-center text-white">{image.secondaryText === undefined ? "n/a" : image.secondaryText}</div>
 
                 {/* buttons */}
                 <div className="col-span-2 flex justify-end gap-3 text-gray-300">

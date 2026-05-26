@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { UserContext } from "@/context";
-import { CART_KEY, FAVORITES_KEY, GENRES_KEY, type Genre, type ImageCell, USERNAME_KEY } from "@/core";
+import { CART_KEY, FAVORITES_KEY, GENRE_MAP, type ImageCell, PREFERENCES_KEY, USERNAME_KEY } from "@/core";
 import { useLocalStorage } from "@/hooks";
 
 type UserProviderProps = {
@@ -9,17 +9,16 @@ type UserProviderProps = {
 
 export const UserProvider = ({ children }: UserProviderProps) => {
   const [userName, setUserName] = useLocalStorage<string, string>(USERNAME_KEY, "User");
+  const [preferences, setPreferences] = useLocalStorage<{ movie: string[]; tv: string[] }>(PREFERENCES_KEY, {
+    movie: Object.keys(GENRE_MAP.movie),
+    tv: Object.keys(GENRE_MAP.tv),
+  });
   const [favorites, setFavorites] = useLocalStorage<Map<number, ImageCell>, [number, ImageCell][]>(FAVORITES_KEY, new Map(), {
     deserialize: (entries) => new Map(entries),
     serialize: (map) => Array.from(map.entries()),
   });
 
   const [cart, setCart] = useLocalStorage<Map<number, ImageCell>, [number, ImageCell][]>(CART_KEY, new Map(), {
-    deserialize: (entries) => new Map(entries),
-    serialize: (map) => Array.from(map.entries()),
-  });
-
-  const [genres, setGenres] = useLocalStorage<Map<number, Genre>, [number, Genre][]>(GENRES_KEY, new Map(), {
     deserialize: (entries) => new Map(entries),
     serialize: (map) => Array.from(map.entries()),
   });
@@ -62,31 +61,17 @@ export const UserProvider = ({ children }: UserProviderProps) => {
     });
   };
 
-  const toggleGenres = (genre: Genre) => {
-    setGenres((prev) => {
-      const cloned = new Map(prev);
-
-      if (cloned.has(genre.id) && cloned.get(genre.id)?.media === genre.media) {
-        cloned.delete(genre.id);
-      } else {
-        cloned.set(genre.id, genre);
-      }
-
-      return cloned;
-    });
-  };
-
   return (
     <UserContext.Provider
       value={{
         cart,
         favorites,
-        genres,
+        preferences,
         prevUserName: userName,
+        setPreferences,
         setUserName,
         toggleCart,
         toggleFavorite,
-        toggleGenres,
         userName,
       }}
     >
