@@ -1,10 +1,11 @@
-import { Outlet, useParams } from "react-router-dom";
-import { DetailItem, LinkGroup } from "@/components";
+import { Outlet, useNavigate, useParams } from "react-router-dom";
+import { Button, DetailItem, LinkGroup } from "@/components";
 import type { PersonResponse } from "@/core";
 import { IMAGE_BASE_URL, PERSON_ENDPOINT } from "@/core";
 import { useTmdb } from "@/hooks";
 
 export const PersonView = () => {
+  const navigate = useNavigate();
   const { person } = useParams();
   const { data } = useTmdb<PersonResponse>(`${PERSON_ENDPOINT}/${person}`, {});
 
@@ -17,6 +18,7 @@ export const PersonView = () => {
       <div className="space-y-6 p-6">
         <div className="flex gap-8">
           <img alt={data.name} className="h-82.5 w-55 rounded-xl object-cover" src={`${IMAGE_BASE_URL}${data.profile_path}`} />
+          <Button onClick={() => navigate(-1)}>← Back</Button>
           <div className="flex-1 space-y-4">
             <h1 className="font-bold text-3xl">{data.name}</h1>
 
