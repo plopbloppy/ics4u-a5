@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { ImageGrid } from "@/components";
-import { type CreditsResponse, getImageUrl, MOVIE_ENDPOINT, TV_ENDPOINT } from "@/core";
+import { type CreditsResponse, getImageUrl, type ImageCell, MOVIE_ENDPOINT, TV_ENDPOINT } from "@/core";
 import { useTmdb } from "@/hooks";
 
 export const CreditsView = () => {
@@ -9,7 +9,7 @@ export const CreditsView = () => {
   const endpoint = category === "movie" ? MOVIE_ENDPOINT : TV_ENDPOINT;
   const { data } = useTmdb<CreditsResponse>(`${endpoint}/${id}/credits`, {});
 
-  const gridData = (data?.cast ?? []).map((result) => ({
+  const gridData: ImageCell[] = (data?.cast ?? []).map((result) => ({
     id: result.id,
     imageUrl: getImageUrl(result.profile_path),
     primaryText: result.name,

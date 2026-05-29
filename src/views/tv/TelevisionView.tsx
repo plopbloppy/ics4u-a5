@@ -4,7 +4,6 @@ import { ImageGrid, LinkGroup, Pagination } from "@/components";
 import {
   AIRING_TODAY_ENDPOINT,
   getImageUrl,
-  IMAGE_PLACEHOLDER,
   type ImageCell,
   type MediaResponse,
   ON_THE_AIR_ENDPOINT,
@@ -29,7 +28,7 @@ export const TelevisionView = () => {
 
   const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
     id: result.id,
-    imageUrl: getImageUrl(result.poster_path ?? IMAGE_PLACEHOLDER),
+    imageUrl: getImageUrl(result.poster_path),
     primaryText: result.original_name,
   }));
 

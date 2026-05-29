@@ -14,6 +14,6 @@ export * from "@/views/site/TrendingView";
 export * from "@/views/storage/CartView";
 export * from "@/views/storage/FavoritesView";
 export * from "@/views/storage/SettingsView";
-export * from "@/views/tv/EpisodesView";
+export * from "@/views/tv/EpisodeView";
 export * from "@/views/tv/SeasonsView";
 export * from "@/views/tv/TelevisionView";
