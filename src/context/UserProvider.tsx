@@ -13,7 +13,9 @@ export const UserProvider = ({ children }: UserProviderProps) => {
     movie: Object.keys(GENRE_MAP.movie),
     tv: Object.keys(GENRE_MAP.tv),
   });
+
   const [favorites, setFavorites] = useLocalStorage<Map<number, ImageCell>, [number, ImageCell][]>(FAVORITES_KEY, new Map(), {
+    // maps can't be directly stored in local storage, serialization -> Map to string array, deserialization -> string array to map
     deserialize: (entries) => new Map(entries),
     serialize: (map) => Array.from(map.entries()),
   });

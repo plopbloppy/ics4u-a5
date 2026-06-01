@@ -14,4 +14,5 @@ export type UserContextType = {
   setPreferences: (preferences: { movie: string[]; tv: string[] }) => void;
 };
 
+// React Context that stores information such that it doesn't need to be passed down like props
 export const UserContext = createContext<UserContextType | undefined>(undefined);
