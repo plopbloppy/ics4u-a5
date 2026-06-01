@@ -15,15 +15,20 @@ export const HomeView = () => {
   return (
     <div className="flex min-h-screen flex-col bg-gray-900 text-white">
       <main className="mx-auto flex max-w-7xl flex-1 flex-col items-center justify-center px-4">
-        <section className="space-y-8 text-center">
-          <h1 className="font-bold text-5xl tracking-tight">TMDB Explorer</h1>
-          <p className="text-gray-400 text-lg">Explore movies and discover people using a fast, modern interface.</p>
-          <Button onClick={() => navigate("/movie/category/now-playing")}>Enter</Button>
+        <section className="text-center">
+          <div className="mb-6 translate-y-25">
+            <h1 className="font-bold text-5xl tracking-tight">TMDB Explorer</h1>
+            <p className="mt-2 text-gray-400 text-lg">Explore movies and discover people using a fast, modern interface.</p>
+            <div className="mt-4">
+              <Button onClick={() => navigate("/movie/category/now-playing")}>Enter</Button>
+            </div>
+          </div>
           <div className="scale-45">
-            <ImageGrid images={gridData}></ImageGrid>
+            <ImageGrid images={gridData} />
           </div>
         </section>
       </main>
+
       <footer>
         <Footer />
       </footer>

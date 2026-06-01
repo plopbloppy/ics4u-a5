@@ -16,7 +16,7 @@ export const TrendingView = () => {
     imageUrl: getImageUrl(result.poster_path),
     media: category as Media,
     primaryText: result.original_title ?? result.original_name,
-    secondaryText: category === "movie" && result.release_date ? `${calculatePrice(result.release_date)}` : undefined,
+    secondaryText: category === "movie" && result.release_date ? `$${calculatePrice(result.release_date)}` : undefined,
   }));
 
   if (!data) {
@@ -24,7 +24,7 @@ export const TrendingView = () => {
   }
 
   return (
-    <section className="mx-auto max-w-300 space-y-5 p-5">
+    <section className="mx-auto max-w-7xl space-y-5 p-5">
       <div className="mb-4 flex items-center justify-between">
         <LinkGroup
           options={[

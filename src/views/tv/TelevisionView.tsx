@@ -37,7 +37,7 @@ export const TelevisionView = () => {
   }
 
   return (
-    <section className="mx-auto max-w-300 space-y-5 p-5">
+    <section className="mx-auto max-w-7xl space-y-5 p-5">
       <div className="mb-4 flex items-center justify-between">
         <LinkGroup
           options={[

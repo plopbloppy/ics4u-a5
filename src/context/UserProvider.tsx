@@ -68,6 +68,7 @@ export const UserProvider = ({ children }: UserProviderProps) => {
         favorites,
         preferences,
         prevUserName: userName,
+        setCart,
         setPreferences,
         setUserName,
         toggleCart,

@@ -14,30 +14,41 @@ export const PersonView = () => {
   }
 
   return (
-    <section>
-      <div className="space-y-6 p-6">
-        <div className="flex gap-8">
-          <img alt={data.name} className="h-82.5 w-55 rounded-xl object-cover" src={`${IMAGE_BASE_URL}${data.profile_path}`} />
-          <Button onClick={() => navigate(-1)}>← Back</Button>
-          <div className="flex-1 space-y-4">
-            <h1 className="font-bold text-3xl">{data.name}</h1>
+    <section className="mx-auto max-w-7xl p-6">
+      <div className="flex flex-col gap-8 md:flex-row">
+        <div className="flex shrink-0 flex-col gap-4">
+          <img alt={data.name} className="h-82.5 w-55 rounded-xl object-cover shadow-lg" src={`${IMAGE_BASE_URL}${data.profile_path}`} />
 
+          <Button onClick={() => navigate(-1)}>← Back</Button>
+        </div>
+
+        <div className="flex-1">
+          <h1 className="mb-6 font-bold text-4xl">{data.name}</h1>
+
+          <div className="mb-8 grid gap-4 sm:grid-cols-2">
             <DetailItem label="Place of Birth" value={data.place_of_birth ?? "N/A"} />
+            <DetailItem label="Known For" value={data.known_for_department ?? "N/A"} />
             <DetailItem label="Born" value={data.birthday ?? "N/A"} />
             <DetailItem label="Died" value={data.deathday ?? "N/A"} />
-            <DetailItem label="Known For" value={data.known_for_department ?? "N/A"} />
-
-            <p className="text-gray-300">{data.biography}</p>
-            <LinkGroup
-              options={[
-                { label: "Career", to: "career" },
-                { label: "Images", to: "images" },
-              ]}
-            />
           </div>
+
+          <div className="mb-8">
+            <h2 className="mb-3 font-semibold text-xl">Biography</h2>
+            <p className="text-gray-300 leading-7">{data.biography || "No biography available."}</p>
+          </div>
+
+          <LinkGroup
+            options={[
+              { label: "Career", to: "career" },
+              { label: "Images", to: "images" },
+            ]}
+          />
         </div>
       </div>
-      <Outlet />
+
+      <div className="mt-8">
+        <Outlet />
+      </div>
     </section>
   );
 };

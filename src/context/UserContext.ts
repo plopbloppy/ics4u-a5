@@ -10,6 +10,7 @@ export type UserContextType = {
   setUserName: (userName: string) => void;
   toggleFavorite: (image: ImageCell) => void;
   toggleCart: (image: ImageCell) => void;
+  setCart: (cart: Map<number, ImageCell>) => void;
   setPreferences: (preferences: { movie: string[]; tv: string[] }) => void;
 };
 

@@ -10,7 +10,7 @@ export const FavoritesView = () => {
   const [interval, setInterval] = useState<Media>("movie");
 
   return (
-    <section className="mx-auto max-w-300 space-y-5 p-5">
+    <section className="mx-auto max-w-7xl space-y-5 p-5">
       <div className="mb-4 flex items-center justify-between">
         <div className="items-left flex flex-col gap-4">
           <h1 className="font-bold text-3xl">Favorites</h1>

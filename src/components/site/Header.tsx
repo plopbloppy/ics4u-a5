@@ -15,77 +15,80 @@ export const Header = () => {
   const debouncedQuery = useDebounce(query, RATE_LIMIT_DELAY);
 
   return (
-    <header className="mx-auto max-w-7xl px-5 pt-5">
-      <div className="grid grid-cols-2 items-start -gap-1">
-        <div className="space-y-3">
-          <div className="-translate-x-20">
-            <h1 className="font-bold text-2xl text-white">TMDB Explorer</h1>
-            <h2 className="mt-1 translate-y-3 font-bold text-3xl text-white tracking-tight">
+    <header className="w-full bg-gray-900">
+      <div className="mx-auto max-w-7xl px-6 py-5">
+        <div className="flex items-start justify-between">
+          <div className="space-y-6">
+            <div className="flex items-center gap-8">
+              <h1 className="whitespace-nowrap font-bold text-2xl text-white">TMDB Explorer</h1>
+
+              <LinkGroup
+                options={[
+                  { label: "Movies", match: "/movie/category/:category", to: "/movie/category/now-playing" },
+                  { label: "TV", match: "tv/category/:category", to: "/tv/category/airing-today" },
+                  { label: "Trending", match: "trending/:category", to: "/trending/movie" },
+                  { label: "Genre", match: "genre/:category/:genre", to: "/genre/movie/action" },
+                ]}
+              />
+            </div>
+
+            <h2 className="font-bold text-3xl text-white tracking-tight">
               Welcome, <span className="text-blue-500">{userName}</span>
             </h2>
           </div>
 
-          <div className="translate-x-27 -translate-y-21">
-            <LinkGroup
-              options={[
-                { label: "Movies", match: "/movie/category/:category", to: "/movie/category/now-playing" },
-                { label: "TV", match: "tv/category/:category", to: "/tv/category/airing-today" },
-                { label: "Trending", match: "trending/:category", to: "/trending/movie" },
-                { label: "Genre", match: "genre/:category/:genre", to: "/genre/movie/action" },
-              ]}
-            />
+          <div className="flex flex-col items-end gap-3">
+            <div className="flex items-center gap-3">
+              <SearchBar
+                onChange={(q) => {
+                  setQuery(q);
+                  navigate(`/search?q=${q}&type=${type}`);
+                }}
+                value={query}
+              />
+
+              <ButtonGroup
+                onClick={(t) => {
+                  setType(t as Media);
+                  navigate(`/search?q=${debouncedQuery}&type=${t}`);
+                }}
+                options={[
+                  { label: "Movies", value: "movie" },
+                  { label: "TV", value: "tv" },
+                  { label: "Person", value: "person" },
+                ]}
+                value={type}
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button className="relative rounded-full p-2 hover:bg-gray-700" onClick={() => navigate("/favorites")}>
+                <FaRegHeart size={ICON_SIZE} />
+                {favorites.size !== 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-[10px] text-white">
+                    {favorites.size}
+                  </span>
+                )}
+              </button>
+
+              <button className="relative rounded-full p-2 hover:bg-gray-700" onClick={() => navigate("/cart")}>
+                <BsCart size={ICON_SIZE} />
+                {cart.size !== 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-[10px] text-white">
+                    {cart.size}
+                  </span>
+                )}
+              </button>
+
+              <button className="relative rounded-full p-2 hover:bg-gray-700" onClick={() => navigate("/settings")}>
+                <GoGear size={ICON_SIZE} />
+              </button>
+            </div>
           </div>
         </div>
-        <div className="flex translate-x-20 flex-col items-end gap-3">
-          <div className="flex items-center gap-3">
-            <SearchBar
-              onChange={(q) => {
-                setQuery(q);
-                navigate(`/search?q=${q}&type=${type}`);
-              }}
-              value={query}
-            />
 
-            <ButtonGroup
-              onClick={(t) => {
-                setType(t as Media);
-                navigate(`/search?q=${debouncedQuery}&type=${t}`);
-              }}
-              options={[
-                { label: "Movies", value: "movie" },
-                { label: "TV", value: "tv" },
-                { label: "Person", value: "person" },
-              ]}
-              value={type}
-            />
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button className="relative rounded-full p-2 hover:bg-gray-700" onClick={() => navigate("/favorites")}>
-              <FaRegHeart size={ICON_SIZE} />
-              {favorites.size !== 0 && (
-                <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-[10px] text-white">
-                  {favorites.size}
-                </span>
-              )}
-            </button>
-
-            <button className="relative rounded-full p-2 hover:bg-gray-700" onClick={() => navigate("/cart")}>
-              <BsCart size={ICON_SIZE} />
-              {cart.size !== 0 && (
-                <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-500 text-[10px] text-white">
-                  {cart.size}
-                </span>
-              )}
-            </button>
-
-            <button className="relative rounded-full p-2 hover:bg-gray-700" onClick={() => navigate("/settings")}>
-              <GoGear size={ICON_SIZE} />
-            </button>
-          </div>
-        </div>
+        <div className="mt-4 border-white/10 border-b" />
       </div>
-      <div className="mt-4 -ml-[calc(50vw-50%)] w-screen -translate-y-5 border-white/10 border-b" />
     </header>
   );
 };
